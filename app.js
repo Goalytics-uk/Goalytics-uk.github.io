@@ -576,45 +576,123 @@ function runSimLoop() {
   }, intervalMs);
 }
 
+let matchPlay = {
+  possession: "user", // "user" or "opp"
+  phase: 0,           // 0 = build-up, 1 = midfield, 2 = final third, 3 = shot
+  lane: 50            // left (20), center (50), right (80)
+};
+
 function animatePitchAction() {
   const ball = document.getElementById("sim-ball");
-  const shiftY = simState.playstyle === "high-press" ? -10 : simState.playstyle === "park-bus" ? 10 : 0;
-  const ballX = 20 + Math.random() * 60;
-  const ballY = Math.max(12, Math.min(88, 25 + Math.random() * 50 + shiftY));
+  const userDots = document.querySelectorAll(".user-dot");
+  const oppDots = document.querySelectorAll(".opp-dot");
+  const userCoords = FORMATIONS[simState.formation];
+  const oppCoords = FORMATIONS["4-3-3"];
 
-  ball.style.left = ballX + "%";
+  // Advance the attacking phase each tick
+  matchPlay.phase += 1;
+  if (matchPlay.phase > 3) {
+    matchPlay.phase = 0;
+    // Decide if possession flips after an attack finishes
+    const keepBallChance = simState.playstyle === "high-press" ? 0.58 : simState.playstyle === "park-bus" ? 0.35 : 0.48;
+    matchPlay.possession = Math.random() < keepBallChance ? "user" : "opp";
+    matchPlay.lane = [20, 50, 80][Math.floor(Math.random() * 3)];
+  }
+
+  // Shift ball along real zones based on possession & phase
+  let ballX = matchPlay.lane + (Math.random() * 14 - 7);
+  let ballY = 50;
+
+  if (matchPlay.possession === "user") {
+    const userYSteps =; // Own box -> Midfield -> Final third -> Shot
+    ballY = userYSteps[matchPlay.phase];
+    if (matchPlay.phase === 3) ballX = 42 + Math.random() * 16; // Aim toward goal frame
+  } else {
+    const oppYSteps =;  // Opp box -> Midfield -> Your box -> Shot
+    ballY = oppYSteps[matchPlay.phase];
+    if (matchPlay.phase === 3) ballX = 42 + Math.random() * 16;
+  }
+
+  ball.style.left = Math.max(8, Math.min(92, ballX)) + "%";
   ball.style.top = ballY + "%";
 
-  document.querySelectorAll(".user-dot").forEach(dot => {
-    const baseLeft = parseFloat(dot.style.left);
-    const jitter = (Math.random() - 0.5) * 6;
-    dot.style.left = Math.max(8, Math.min(92, baseLeft + jitter)) + "%";
+  // Move User Team cohesively with the ball
+  const userPush = matchPlay.possession === "user"
+    ? -(matchPlay.phase * 5)
+    : (simState.playstyle === "park-bus" ? 10 : 5);
+
+  userDots.forEach((dot, i) => {
+    const base = userCoords[i] || { x: 50, y: 50 };
+    if (i === 0) return; // GK stays on goal line
+    const shiftX = (ballX - 50) * 0.22;
+    dot.style.left = Math.max(8, Math.min(92, base.x + shiftX)) + "%";
+    dot.style.top = Math.max(12, Math.min(86, base.y + userPush)) + "%";
+  });
+
+  // Move Opponent Team cohesively
+  const oppPush = matchPlay.possession === "opp" ? (matchPlay.phase * 5) : -5;
+  oppDots.forEach((dot, i) => {
+    const base = oppCoords[i] || { x: 50, y: 50 };
+    if (i === 0) return;
+    const shiftX = (ballX - 50) * 0.22;
+    dot.style.left = Math.max(8, Math.min(92, (100 - base.x) + shiftX)) + "%";
+    dot.style.top = Math.max(14, Math.min(88, (100 - base.y) + oppPush)) + "%";
   });
 }
 
 function simulateMinuteEvents() {
-  let userGoalChance = 0.022 + simState.attackBoost;
-  let oppGoalChance = 0.022 - simState.defenseBoost;
+  const outfielders = simState.activePlayers.filter(p => p.pos !== "GK");
+  const carrier = outfielders[Math.floor(Math.random() * outfielders.length)];
+  const gk = simState.activePlayers.find(p => p.pos === "GK") || simState.activePlayers[0];
 
-  if (simState.playstyle === "high-press") { userGoalChance += 0.012; oppGoalChance += 0.009; }
-  if (simState.playstyle === "counter") { userGoalChance += 0.006; oppGoalChance -= 0.003; }
-  if (simState.playstyle === "park-bus") { userGoalChance -= 0.010; oppGoalChance -= 0.011; }
+  // Live tactical commentary during build-up & final third
+  if (matchPlay.possession === "user") {
+    if (matchPlay.phase === 1) {
+      document.getElementById("sim-commentary").textContent =
+        `${carrier.name} links play through midfield for ${careerState.teamName}.`;
+    } else if (matchPlay.phase === 2) {
+      const flank = matchPlay.lane === 20 ? "left wing" : matchPlay.lane === 80 ? "right flank" : "edge of the box";
+      document.getElementById("sim-commentary").textContent =
+        `${careerState.teamName} attacking down the ${flank} — ${carrier.name} looks for an opening!`;
+    }
+  } else if (matchPlay.phase === 2) {
+    document.getElementById("sim-commentary").textContent =
+      `Danger! ${simState.oppName} break into the final third — defense scrambling back!`;
+  }
+
+  // Red card risk check
   if (simState.redCardRisk && Math.random() < 0.025) {
     simState.redCardRisk = false;
-    oppGoalChance += 0.015;
+    simState.defenseBoost -= 0.015;
     logSimEvent(`${simState.minute}' RED CARD! Second yellow! Down to 10 men!`);
   }
 
-  if (Math.random() < userGoalChance) {
-    const scorers = simState.activePlayers.filter(p => p.pos !== "GK");
-    const scorer = scorers[Math.floor(Math.random() * scorers.length)];
-    if (simState.isUserHome) simState.homeGoals++; else simState.awayGoals++;
-    updateScoreboard();
-    logSimEvent(`${simState.minute}' GOAL! ${scorer.name} finishes brilliantly for ${careerState.teamName}!`);
-  } else if (Math.random() < oppGoalChance) {
-    if (simState.isUserHome) simState.awayGoals++; else simState.homeGoals++;
-    updateScoreboard();
-    logSimEvent(`${simState.minute}' GOAL! ${simState.oppName} break through and score.`);
+  // Resolve Shots ONLY when an attack reaches Phase 3 (inside the penalty box)
+  if (matchPlay.phase === 3) {
+    let userShotQuality = 0.24 + (simState.attackBoost * 6);
+    let oppShotQuality = 0.24 - (simState.defenseBoost * 6);
+
+    if (simState.playstyle === "high-press") { userShotQuality += 0.08; oppShotQuality += 0.06; }
+    if (simState.playstyle === "counter") { userShotQuality += 0.05; oppShotQuality -= 0.03; }
+    if (simState.playstyle === "park-bus") { userShotQuality -= 0.08; oppShotQuality -= 0.09; }
+
+    if (matchPlay.possession === "user") {
+      if (Math.random() < userShotQuality) {
+        if (simState.isUserHome) simState.homeGoals++; else simState.awayGoals++;
+        updateScoreboard();
+        logSimEvent(`${simState.minute}' GOAL! ${carrier.name} finishes a slick team move for ${careerState.teamName}!`);
+      } else {
+        logSimEvent(`${simState.minute}' SAVE! ${carrier.name} fires on target, denied by the ${simState.oppName} keeper!`);
+      }
+    } else {
+      if (Math.random() < oppShotQuality) {
+        if (simState.isUserHome) simState.awayGoals++; else simState.homeGoals++;
+        updateScoreboard();
+        logSimEvent(`${simState.minute}' GOAL! ${simState.oppName} cut through the defense and score.`);
+      } else {
+        logSimEvent(`${simState.minute}' GREAT SAVE! ${gk.name} keeps ${careerState.teamName} level!`);
+      }
+    }
   }
 }
 
