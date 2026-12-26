@@ -603,12 +603,12 @@ function animatePitchAction() {
   let ballX = matchPlay.lane + (Math.random() * 14 - 7);
   let ballY = 50;
 
-  if (matchPlay.possession === "user") {
-    const userYSteps =; // Own box -> Midfield -> Final third -> Shot
+   if (matchPlay.possession === "user") {
+    const userYSteps = Array.of(78, 52, 28, 12);
     ballY = userYSteps[matchPlay.phase];
-    if (matchPlay.phase === 3) ballX = 42 + Math.random() * 16; // Aim toward goal frame
+    if (matchPlay.phase === 3) ballX = 42 + Math.random() * 16;
   } else {
-    const oppYSteps =;  // Opp box -> Midfield -> Your box -> Shot
+    const oppYSteps = Array.of(22, 48, 72, 88);
     ballY = oppYSteps[matchPlay.phase];
     if (matchPlay.phase === 3) ballX = 42 + Math.random() * 16;
   }
