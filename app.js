@@ -1,80 +1,156 @@
-.squad-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  max-height: 70vh;
-  overflow-y: auto;
+const FORMATIONS = {
+  "4-2-3-1": [
+    { x: 50, y: 90 }, // GK
+    { x: 16, y: 74 }, { x: 38, y: 76 }, { x: 62, y: 76 }, { x: 84, y: 74 }, // DEF
+    { x: 36, y: 58 }, { x: 64, y: 58 }, // CDM
+    { x: 18, y: 38 }, { x: 50, y: 40 }, { x: 82, y: 38 }, // CAM/Wingers
+    { x: 50, y: 18 }  // ST
+  ],
+  "4-3-3": [
+    { x: 50, y: 90 },
+    { x: 16, y: 74 }, { x: 38, y: 76 }, { x: 62, y: 76 }, { x: 84, y: 74 },
+    { x: 50, y: 58 }, { x: 30, y: 46 }, { x: 70, y: 46 },
+    { x: 18, y: 24 }, { x: 50, y: 18 }, { x: 82, y: 24 }
+  ],
+  "4-4-2": [
+    { x: 50, y: 90 },
+    { x: 16, y: 74 }, { x: 38, y: 76 }, { x: 62, y: 76 }, { x: 84, y: 74 },
+    { x: 16, y: 48 }, { x: 38, y: 50 }, { x: 62, y: 50 }, { x: 84, y: 48 },
+    { x: 38, y: 22 }, { x: 62, y: 22 }
+  ],
+  "3-5-2": [
+    { x: 50, y: 90 },
+    { x: 26, y: 76 }, { x: 50, y: 78 }, { x: 74, y: 76 },
+    { x: 12, y: 50 }, { x: 34, y: 56 }, { x: 50, y: 44 }, { x: 66, y: 56 }, { x: 88, y: 50 },
+    { x: 38, y: 22 }, { x: 62, y: 22 }
+  ]
+};
+
+let clubsData = {};
+let currentClub = "";
+let lineup = [];
+
+const clubSelect = document.getElementById("club-select");
+const formationSelect = document.getElementById("formation-select");
+const resetBtn = document.getElementById("reset-btn");
+const squadList = document.getElementById("squad-list");
+const pitch = document.getElementById("pitch");
+
+// Load squads.json
+fetch("squads.json")
+  .then(res => res.json())
+  .then(data => {
+    clubsData = data;
+    Object.keys(clubsData).forEach(club => {
+      const option = document.createElement("option");
+      option.value = club;
+      option.textContent = club;
+      clubSelect.appendChild(option);
+    });
+  });
+
+// When user picks a club
+clubSelect.addEventListener("change", () => {
+  currentClub = clubSelect.value;
+  if (!currentClub) return;
+
+  const squad = clubsData[currentClub].players;
+  const gks = squad.filter(p => p.pos === "GK").slice(0, 1);
+  const defs = squad.filter(p => p.pos === "DEF").slice(0, 4);
+  const mids = squad.filter(p => p.pos === "MID").slice(0, 3);
+  const fwds = squad.filter(p => p.pos === "FWD").slice(0, 3);
+
+  lineup = [...gks, ...defs, ...mids, ...fwds].slice(0, 11);
+  applyFormation();
+  renderSquad();
+});
+
+formationSelect.addEventListener("change", applyFormation);
+resetBtn.addEventListener("click", applyFormation);
+
+function applyFormation() {
+  if (!currentClub) return;
+  const coords = FORMATIONS[formationSelect.value];
+  lineup.forEach((player, idx) => {
+    if (coords[idx]) {
+      player.x = coords[idx].x;
+      player.y = coords[idx].y;
+    }
+  });
+  renderPitch();
 }
 
-.squad-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 8px 10px;
-  background-color: var(--bg-main);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  font-size: 0.85rem;
-  cursor: pointer;
-  transition: border-color 0.15s;
+function renderSquad() {
+  squadList.innerHTML = "";
+  const squad = clubsData[currentClub].players;
+
+  squad.forEach(player => {
+    const isOnPitch = lineup.some(p => p.num === player.num);
+    const li = document.createElement("li");
+    li.className = "squad-item" + (isOnPitch ? " on-pitch" : "");
+    li.innerHTML = `
+      <span><strong>#${player.num}</strong> ${player.name}</span>
+      <span class="pos-badge">${player.pos}</span>
+    `;
+
+    li.addEventListener("click", () => {
+      if (isOnPitch) {
+        lineup = lineup.filter(p => p.num !== player.num);
+      } else if (lineup.length < 11) {
+        lineup.push({ ...player, x: 50, y: 50 });
+      }
+      renderSquad();
+      renderPitch();
+    });
+
+    squadList.appendChild(li);
+  });
 }
 
-.squad-item:hover {
-  border-color: var(--accent);
+function renderPitch() {
+  pitch.querySelectorAll(".player-marker").forEach(el => el.remove());
+  const teamColor = clubsData[currentClub].color;
+
+  lineup.forEach(player => {
+    const marker = document.createElement("div");
+    marker.className = "player-marker";
+    marker.style.left = player.x + "%";
+    marker.style.top = player.y + "%";
+
+    marker.innerHTML = `
+      <div class="shirt-circle" style="background-color: ${teamColor};">${player.num}</div>
+      <div class="player-label">${player.name}</div>
+    `;
+
+    makeDraggable(marker, player);
+    pitch.appendChild(marker);
+  });
 }
 
-.squad-item.on-pitch {
-  opacity: 0.45;
-  border-color: var(--accent);
-}
+function makeDraggable(el, player) {
+  let dragging = false;
 
-.pos-badge {
-  font-size: 0.7rem;
-  font-weight: 700;
-  padding: 2px 6px;
-  border-radius: 4px;
-  background-color: var(--bg-panel);
-  color: var(--text-muted);
-}
+  el.addEventListener("pointerdown", e => {
+    dragging = true;
+    el.setPointerCapture(e.pointerId);
+  });
 
-.player-marker {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  cursor: grab;
-  user-select: none;
-  touch-action: none;
-  z-index: 10;
-}
+  el.addEventListener("pointermove", e => {
+    if (!dragging) return;
+    const rect = pitch.getBoundingClientRect();
+    let x = ((e.clientX - rect.left) / rect.width) * 100;
+    let y = ((e.clientY - rect.top) / rect.height) * 100;
 
-.player-marker:active {
-  cursor: grabbing;
-}
+    x = Math.max(5, Math.min(95, x));
+    y = Math.max(5, Math.min(95, y));
 
-.shirt-circle {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: 2px solid #ffffff;
-  color: #ffffff;
-  font-weight: 700;
-  font-size: 0.85rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
-}
+    player.x = x;
+    player.y = y;
+    el.style.left = x + "%";
+    el.style.top = y + "%";
+  });
 
-.player-label {
-  margin-top: 4px;
-  background-color: rgba(11, 15, 25, 0.88);
-  color: #ffffff;
-  font-size: 0.72rem;
-  font-weight: 600;
-  padding: 2px 6px;
-  border-radius: 4px;
-  white-space: nowrap;
+  el.addEventListener("pointerup", () => {
+    dragging = false;
+  });
 }
