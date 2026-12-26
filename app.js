@@ -313,9 +313,38 @@ function renderCentralTab() {
     playBtn.disabled = false;
     playBtn.textContent = "Play Match (Interactive Sim) →";
   } else {
-    matchDisplay.innerHTML = `<div class="matchup-teams">Season Complete!</div><span class="helper-text">Check the League Table for final standings.</span>`;
+    const sorted = getSortedTable();
+    const finalPos = sorted.findIndex(r => r.name === careerState.teamName) + 1;
+    const userRow = sorted[finalPos - 1];
+    let badge = "SEASON COMPLETE";
+    let title = `Finished ${finalPos}th (${userRow.pts} pts)`;
+    let msg = "Solid campaign! Start a new career to test another club or custom team.";
+    let isRelegated = false;
+
+    if (finalPos === 1) {
+      badge = "🏆 PREMIER LEAGUE CHAMPIONS";
+      title = `${careerState.teamName} Win the Title!`;
+      msg = `Incredible season! You lifted the trophy with ${userRow.pts} points and a +${userRow.gf - userRow.ga} goal difference.`;
+    } else if (finalPos <= 4) {
+      badge = "⭐ CHAMPIONS LEAGUE QUALIFIED";
+      title = `Top 4 Finish (${finalPos}${finalPos === 2 ? "nd" : finalPos === 3 ? "rd" : "th"})`;
+      msg = `Brilliant work — ${careerState.teamName} qualified for Europe's elite competition with ${userRow.pts} points.`;
+    } else if (finalPos >= 18) {
+      badge = "⚠️ RELEGATED";
+      title = `Relegated in ${finalPos}th Place`;
+      msg = `Tough season — ${careerState.teamName} finished in the bottom three with ${userRow.pts} points and dropped out of the Premier League.`;
+      isRelegated = true;
+    }
+
+    matchDisplay.innerHTML = `
+      <div class="season-verdict-box ${isRelegated ? "relegated" : ""}">
+        <span class="verdict-badge">${badge}</span>
+        <div class="matchup-teams">${title}</div>
+        <p class="helper-text" style="margin-bottom:0;">${msg}</p>
+      </div>
+    `;
     playBtn.disabled = true;
-    playBtn.textContent = "Season Finished";
+    playBtn.textContent = "Season Finished — Click 'New Career' Above";
   }
 
   const tasksList = document.getElementById("manager-tasks-list");
@@ -382,23 +411,30 @@ function renderCareerSquadTab() {
   });
 }
 
-function renderLeagueTable() {
-  const sorted = [...careerState.table].sort((a, b) => {
+function getSortedTable() {
+  return [...careerState.table].sort((a, b) => {
     if (b.pts !== a.pts) return b.pts - a.pts;
     const gdA = a.gf - a.ga;
     const gdB = b.gf - b.ga;
     if (gdB !== gdA) return gdB - gdA;
     return b.gf - a.gf;
   });
+}
 
+function renderLeagueTable() {
+  const sorted = getSortedTable();
   const tbody = document.getElementById("league-table-body");
   tbody.innerHTML = "";
+
   sorted.forEach((row, index) => {
+    const pos = index + 1;
     const gd = row.gf - row.ga;
     const isUser = row.name === careerState.teamName;
+    const zoneClass = pos <= 4 ? "ucl-zone" : pos >= 18 ? "relegation-zone" : "";
+
     tbody.innerHTML += `
-      <tr class="${isUser ? "user-row" : ""}">
-        <td>${index + 1}</td>
+      <tr class="${zoneClass} ${isUser ? "user-row" : ""}">
+        <td>${pos}</td>
         <td>${row.name}</td>
         <td>${row.p}</td>
         <td>${row.w}</td>
