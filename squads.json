@@ -1,0 +1,94 @@
+{
+  "Arsenal": {
+    "color": "#ef0107",
+    "players": [
+      { "num": 1, "name": "Raya", "pos": "GK" },
+      { "num": 13, "name": "Kepa", "pos": "GK" },
+      { "num": 2, "name": "Saliba", "pos": "DEF" },
+      { "num": 6, "name": "Gabriel", "pos": "DEF" },
+      { "num": 12, "name": "Timber", "pos": "DEF" },
+      { "num": 33, "name": "Calafiori", "pos": "DEF" },
+      { "num": 4, "name": "White", "pos": "DEF" },
+      { "num": 15, "name": "Konsa", "pos": "DEF" },
+      { "num": 41, "name": "Rice", "pos": "MID" },
+      { "num": 36, "name": "Zubimendi", "pos": "MID" },
+      { "num": 8, "name": "Ødegaard", "pos": "MID" },
+      { "num": 39, "name": "Guimarães", "pos": "MID" },
+      { "num": 10, "name": "Eze", "pos": "MID" },
+      { "num": 23, "name": "Merino", "pos": "MID" },
+      { "num": 7, "name": "Saka", "pos": "FWD" },
+      { "num": 14, "name": "Gyökeres", "pos": "FWD" },
+      { "num": 29, "name": "Havertz", "pos": "FWD" },
+      { "num": 20, "name": "Madueke", "pos": "FWD" }
+    ]
+  },
+  "Liverpool": {
+    "color": "#c8102e",
+    "players": [
+      { "num": 1, "name": "Alisson", "pos": "GK" },
+      { "num": 25, "name": "Mamardashvili", "pos": "GK" },
+      { "num": 4, "name": "Van Dijk", "pos": "DEF" },
+      { "num": 33, "name": "Araújo", "pos": "DEF" },
+      { "num": 30, "name": "Frimpong", "pos": "DEF" },
+      { "num": 6, "name": "Kerkez", "pos": "DEF" },
+      { "num": 5, "name": "Jacquet", "pos": "DEF" },
+      { "num": 12, "name": "Bradley", "pos": "DEF" },
+      { "num": 38, "name": "Gravenberch", "pos": "MID" },
+      { "num": 10, "name": "Mac Allister", "pos": "MID" },
+      { "num": 7, "name": "Wirtz", "pos": "MID" },
+      { "num": 8, "name": "Szoboszlai", "pos": "MID" },
+      { "num": 3, "name": "Endo", "pos": "MID" },
+      { "num": 9, "name": "Isak", "pos": "FWD" },
+      { "num": 18, "name": "Gakpo", "pos": "FWD" },
+      { "num": 29, "name": "Barcola", "pos": "FWD" },
+      { "num": 22, "name": "Ekitike", "pos": "FWD" },
+      { "num": 14, "name": "Chiesa", "pos": "FWD" }
+    ]
+  },
+  "Manchester City": {
+    "color": "#6cabdd",
+    "players": [
+      { "num": 1, "name": "Donnarumma", "pos": "GK" },
+      { "num": 28, "name": "Rulli", "pos": "GK" },
+      { "num": 3, "name": "Dias", "pos": "DEF" },
+      { "num": 6, "name": "Guéhi", "pos": "DEF" },
+      { "num": 24, "name": "Gvardiol", "pos": "DEF" },
+      { "num": 21, "name": "Aït-Nouri", "pos": "DEF" },
+      { "num": 82, "name": "Lewis", "pos": "DEF" },
+      { "num": 45, "name": "Khusanov", "pos": "DEF" },
+      { "num": 5, "name": "Anderson", "pos": "MID" },
+      { "num": 17, "name": "Fernández", "pos": "MID" },
+      { "num": 47, "name": "Foden", "pos": "MID" },
+      { "num": 10, "name": "Cherki", "pos": "MID" },
+      { "num": 32, "name": "Bouaddi", "pos": "MID" },
+      { "num": 8, "name": "Kovačić", "pos": "MID" },
+      { "num": 9, "name": "Haaland", "pos": "FWD" },
+      { "num": 11, "name": "Doku", "pos": "FWD" },
+      { "num": 42, "name": "Semenyo", "pos": "FWD" },
+      { "num": 7, "name": "Ndiaye", "pos": "FWD" }
+    ]
+  },
+  "Manchester United": {
+    "color": "#da291c",
+    "players": [
+      { "num": 1, "name": "Lammens", "pos": "GK" },
+      { "num": 12, "name": "Darlow", "pos": "GK" },
+      { "num": 4, "name": "De Ligt", "pos": "DEF" },
+      { "num": 6, "name": "Martínez", "pos": "DEF" },
+      { "num": 2, "name": "Dalot", "pos": "DEF" },
+      { "num": 13, "name": "Dorgu", "pos": "DEF" },
+      { "num": 15, "name": "Yoro", "pos": "DEF" },
+      { "num": 3, "name": "Mazraoui", "pos": "DEF" },
+      { "num": 25, "name": "Ugarte", "pos": "MID" },
+      { "num": 18, "name": "Tielemans", "pos": "MID" },
+      { "num": 8, "name": "Fernandes", "pos": "MID" },
+      { "num": 37, "name": "Mainoo", "pos": "MID" },
+      { "num": 17, "name": "Santos", "pos": "MID" },
+      { "num": 7, "name": "Mount", "pos": "MID" },
+      { "num": 9, "name": "Rashford", "pos": "FWD" },
+      { "num": 30, "name": "Šeško", "pos": "FWD" },
+      { "num": 10, "name": "Cunha", "pos": "FWD" },
+      { "num": 19, "name": "Mbeumo", "pos": "FWD" }
+    ]
+  }
+}
