@@ -1,4 +1,27 @@
 {
+  "AFC Bournemouth": {
+    "color": "#da291c",
+    "players": [
+      { "num": 1, "name": "Petrović", "pos": "GK" },
+      { "num": 20, "name": "Di Gregorio", "pos": "GK" },
+      { "num": 2, "name": "Araujo", "pos": "DEF" },
+      { "num": 3, "name": "Truffert", "pos": "DEF" },
+      { "num": 14, "name": "António Silva", "pos": "DEF" },
+      { "num": 18, "name": "Diakité", "pos": "DEF" },
+      { "num": 24, "name": "Juanlu", "pos": "DEF" },
+      { "num": 15, "name": "Smith", "pos": "DEF" },
+      { "num": 4, "name": "Cook", "pos": "MID" },
+      { "num": 8, "name": "Scott", "pos": "MID" },
+      { "num": 10, "name": "Christie", "pos": "MID" },
+      { "num": 12, "name": "Adams", "pos": "MID" },
+      { "num": 16, "name": "Tavernier", "pos": "MID" },
+      { "num": 7, "name": "Brooks", "pos": "FWD" },
+      { "num": 9, "name": "Evanilson", "pos": "FWD" },
+      { "num": 11, "name": "Gannon-Doak", "pos": "FWD" },
+      { "num": 19, "name": "Kluivert", "pos": "FWD" },
+      { "num": 21, "name": "Adli", "pos": "FWD" }
+    ]
+  },
   "Arsenal": {
     "color": "#ef0107",
     "players": [
@@ -9,7 +32,7 @@
       { "num": 12, "name": "Timber", "pos": "DEF" },
       { "num": 33, "name": "Calafiori", "pos": "DEF" },
       { "num": 4, "name": "White", "pos": "DEF" },
-      { "num": 15, "name": "Konsa", "pos": "DEF" },
+      { "num": 5, "name": "Hincapié", "pos": "DEF" },
       { "num": 41, "name": "Rice", "pos": "MID" },
       { "num": 36, "name": "Zubimendi", "pos": "MID" },
       { "num": 8, "name": "Ødegaard", "pos": "MID" },
@@ -20,6 +43,261 @@
       { "num": 14, "name": "Gyökeres", "pos": "FWD" },
       { "num": 29, "name": "Havertz", "pos": "FWD" },
       { "num": 20, "name": "Madueke", "pos": "FWD" }
+    ]
+  },
+  "Aston Villa": {
+    "color": "#670e36",
+    "players": [
+      { "num": 1, "name": "Suzuki", "pos": "GK" },
+      { "num": 40, "name": "Bizot", "pos": "GK" },
+      { "num": 2, "name": "Cash", "pos": "DEF" },
+      { "num": 4, "name": "Harwood-Bellis", "pos": "DEF" },
+      { "num": 14, "name": "Pau Torres", "pos": "DEF" },
+      { "num": 22, "name": "Maatsen", "pos": "DEF" },
+      { "num": 13, "name": "Ruggeri", "pos": "DEF" },
+      { "num": 29, "name": "Wan-Bissaka", "pos": "DEF" },
+      { "num": 8, "name": "Kamara", "pos": "MID" },
+      { "num": 24, "name": "Onana", "pos": "MID" },
+      { "num": 7, "name": "McGinn", "pos": "MID" },
+      { "num": 27, "name": "Goretzka", "pos": "MID" },
+      { "num": 35, "name": "João Gomes", "pos": "MID" },
+      { "num": 10, "name": "Buendía", "pos": "MID" },
+      { "num": 11, "name": "Jackson", "pos": "FWD" },
+      { "num": 17, "name": "Garnacho", "pos": "FWD" },
+      { "num": 18, "name": "Abraham", "pos": "FWD" },
+      { "num": 19, "name": "Mbaye", "pos": "FWD" }
+    ]
+  },
+  "Brentford": {
+    "color": "#e30613",
+    "players": [
+      { "num": 1, "name": "Kelleher", "pos": "GK" },
+      { "num": 12, "name": "Valdimarsson", "pos": "GK" },
+      { "num": 2, "name": "Hickey", "pos": "DEF" },
+      { "num": 3, "name": "Henry", "pos": "DEF" },
+      { "num": 4, "name": "Van den Berg", "pos": "DEF" },
+      { "num": 22, "name": "Collins", "pos": "DEF" },
+      { "num": 33, "name": "Kayode", "pos": "DEF" },
+      { "num": 25, "name": "Diouf", "pos": "DEF" },
+      { "num": 6, "name": "Yarmoliuk", "pos": "MID" },
+      { "num": 8, "name": "Jensen", "pos": "MID" },
+      { "num": 24, "name": "Damsgaard", "pos": "MID" },
+      { "num": 27, "name": "Janelt", "pos": "MID" },
+      { "num": 14, "name": "Carvalho", "pos": "MID" },
+      { "num": 17, "name": "Milambo", "pos": "MID" },
+      { "num": 7, "name": "Schade", "pos": "FWD" },
+      { "num": 9, "name": "Igor Thiago", "pos": "FWD" },
+      { "num": 11, "name": "Ouattara", "pos": "FWD" },
+      { "num": 13, "name": "Wilson", "pos": "FWD" }
+    ]
+  },
+  "Brighton & Hove Albion": {
+    "color": "#0057b8",
+    "players": [
+      { "num": 1, "name": "Verbruggen", "pos": "GK" },
+      { "num": 23, "name": "Steele", "pos": "GK" },
+      { "num": 5, "name": "Dunk", "pos": "DEF" },
+      { "num": 4, "name": "Struijk", "pos": "DEF" },
+      { "num": 24, "name": "Kadıoğlu", "pos": "DEF" },
+      { "num": 29, "name": "De Cuyper", "pos": "DEF" },
+      { "num": 21, "name": "Boscagli", "pos": "DEF" },
+      { "num": 44, "name": "Vušković", "pos": "DEF" },
+      { "num": 8, "name": "Hinshelwood", "pos": "MID" },
+      { "num": 13, "name": "Groß", "pos": "MID" },
+      { "num": 27, "name": "Wieffer", "pos": "MID" },
+      { "num": 33, "name": "O'Riley", "pos": "MID" },
+      { "num": 26, "name": "Ayari", "pos": "MID" },
+      { "num": 25, "name": "Diego Gómez", "pos": "MID" },
+      { "num": 7, "name": "Mitoma", "pos": "FWD" },
+      { "num": 10, "name": "Rutter", "pos": "FWD" },
+      { "num": 11, "name": "Minteh", "pos": "FWD" },
+      { "num": 28, "name": "Ferguson", "pos": "FWD" }
+    ]
+  },
+
+    "Chelsea": {
+    "color": "#034694",
+    "players": [
+      { "num": 1, "name": "E. Martínez", "pos": "GK" },
+      { "num": 39, "name": "Penders", "pos": "GK" },
+      { "num": 3, "name": "Fofana", "pos": "DEF" },
+      { "num": 5, "name": "Lacroix", "pos": "DEF" },
+      { "num": 6, "name": "Colwill", "pos": "DEF" },
+      { "num": 21, "name": "Hato", "pos": "DEF" },
+      { "num": 24, "name": "James", "pos": "DEF" },
+      { "num": 27, "name": "Gusto", "pos": "DEF" },
+      { "num": 25, "name": "Caicedo", "pos": "MID" },
+      { "num": 45, "name": "Lavia", "pos": "MID" },
+      { "num": 10, "name": "Palmer", "pos": "MID" },
+      { "num": 17, "name": "Rogers", "pos": "MID" },
+      { "num": 14, "name": "Henderson", "pos": "MID" },
+      { "num": 7, "name": "Neto", "pos": "FWD" },
+      { "num": 9, "name": "João Pedro", "pos": "FWD" },
+      { "num": 11, "name": "Gittens", "pos": "FWD" },
+      { "num": 41, "name": "Estêvão", "pos": "FWD" },
+      { "num": 22, "name": "Emegha", "pos": "FWD" }
+    ]
+  },
+  "Coventry City": {
+    "color": "#00a3e0",
+    "players": [
+      { "num": 19, "name": "Rushworth", "pos": "GK" },
+      { "num": 13, "name": "Wilson", "pos": "GK" },
+      { "num": 2, "name": "Pinnock", "pos": "DEF" },
+      { "num": 3, "name": "Dasilva", "pos": "DEF" },
+      { "num": 4, "name": "Thomas", "pos": "DEF" },
+      { "num": 27, "name": "Van Ewijk", "pos": "DEF" },
+      { "num": 24, "name": "Amenda", "pos": "DEF" },
+      { "num": 20, "name": "Kesler-Hayden", "pos": "DEF" },
+      { "num": 5, "name": "Rudoni", "pos": "MID" },
+      { "num": 6, "name": "Grimes", "pos": "MID" },
+      { "num": 16, "name": "Onyeka", "pos": "MID" },
+      { "num": 29, "name": "Torp", "pos": "MID" },
+      { "num": 38, "name": "Hamer", "pos": "MID" },
+      { "num": 7, "name": "Sakamoto", "pos": "FWD" },
+      { "num": 10, "name": "Mason-Clark", "pos": "FWD" },
+      { "num": 11, "name": "Wright", "pos": "FWD" },
+      { "num": 14, "name": "Awoniyi", "pos": "FWD" },
+      { "num": 18, "name": "Tchaouna", "pos": "FWD" }
+    ]
+  },
+  "Crystal Palace": {
+    "color": "#1b458f",
+    "players": [
+      { "num": 1, "name": "Henderson", "pos": "GK" },
+      { "num": 44, "name": "Benítez", "pos": "GK" },
+      { "num": 3, "name": "Mitchell", "pos": "DEF" },
+      { "num": 4, "name": "Riad", "pos": "DEF" },
+      { "num": 5, "name": "Disasi", "pos": "DEF" },
+      { "num": 17, "name": "Tomiyasu", "pos": "DEF" },
+      { "num": 26, "name": "Richards", "pos": "DEF" },
+      { "num": 30, "name": "Mingueza", "pos": "DEF" },
+      { "num": 8, "name": "Lerma", "pos": "MID" },
+      { "num": 18, "name": "Kamada", "pos": "MID" },
+      { "num": 20, "name": "Wharton", "pos": "MID" },
+      { "num": 23, "name": "Q. Timber", "pos": "MID" },
+      { "num": 28, "name": "Doucouré", "pos": "MID" },
+      { "num": 7, "name": "Sarr", "pos": "FWD" },
+      { "num": 10, "name": "Yeremy Pino", "pos": "FWD" },
+      { "num": 11, "name": "McNeil", "pos": "FWD" },
+      { "num": 14, "name": "Mateta", "pos": "FWD" },
+      { "num": 22, "name": "Strand Larsen", "pos": "FWD" }
+    ]
+  },
+  "Everton": {
+    "color": "#003399",
+    "players": [
+      { "num": 1, "name": "Pickford", "pos": "GK" },
+      { "num": 12, "name": "Travers", "pos": "GK" },
+      { "num": 2, "name": "Maitland-Niles", "pos": "DEF" },
+      { "num": 4, "name": "Branthwaite", "pos": "DEF" },
+      { "num": 6, "name": "Tarkowski", "pos": "DEF" },
+      { "num": 15, "name": "O'Brien", "pos": "DEF" },
+      { "num": 16, "name": "Mykolenko", "pos": "DEF" },
+      { "num": 5, "name": "Keane", "pos": "DEF" },
+      { "num": 8, "name": "Dewsbury-Hall", "pos": "MID" },
+      { "num": 23, "name": "Nørgaard", "pos": "MID" },
+      { "num": 24, "name": "Alcaraz", "pos": "MID" },
+      { "num": 30, "name": "Hackney", "pos": "MID" },
+      { "num": 37, "name": "Garner", "pos": "MID" },
+      { "num": 10, "name": "Grealish", "pos": "FWD" },
+      { "num": 11, "name": "Barry", "pos": "FWD" },
+      { "num": 19, "name": "George", "pos": "FWD" },
+      { "num": 20, "name": "Dibling", "pos": "FWD" },
+      { "num": 22, "name": "Johnson", "pos": "FWD" }
+    ]
+  },
+  "Fulham": {
+    "color": "#111111",
+    "players": [
+      { "num": 1, "name": "Leno", "pos": "GK" },
+      { "num": 23, "name": "Lecomte", "pos": "GK" },
+      { "num": 2, "name": "Tete", "pos": "DEF" },
+      { "num": 3, "name": "Bassey", "pos": "DEF" },
+      { "num": 5, "name": "Andersen", "pos": "DEF" },
+      { "num": 21, "name": "Castagne", "pos": "DEF" },
+      { "num": 30, "name": "Sessegnon", "pos": "DEF" },
+      { "num": 33, "name": "Robinson", "pos": "DEF" },
+      { "num": 6, "name": "Reed", "pos": "MID" },
+      { "num": 15, "name": "Larsson", "pos": "MID" },
+      { "num": 16, "name": "Berge", "pos": "MID" },
+      { "num": 17, "name": "Iwobi", "pos": "MID" },
+      { "num": 32, "name": "Smith Rowe", "pos": "MID" },
+      { "num": 7, "name": "Gonzalo García", "pos": "FWD" },
+      { "num": 9, "name": "Muniz", "pos": "FWD" },
+      { "num": 11, "name": "Kevin", "pos": "FWD" },
+      { "num": 14, "name": "Bobb", "pos": "FWD" },
+      { "num": 18, "name": "Kusi-Asare", "pos": "FWD" }
+    ]
+  },
+
+    "Hull City": {
+    "color": "#f5971d",
+    "players": [
+      { "num": 1, "name": "Butland", "pos": "GK" },
+      { "num": 19, "name": "Tzolakis", "pos": "GK" },
+      { "num": 2, "name": "Coyle", "pos": "DEF" },
+      { "num": 3, "name": "Giles", "pos": "DEF" },
+      { "num": 4, "name": "Hughes", "pos": "DEF" },
+      { "num": 15, "name": "Egan", "pos": "DEF" },
+      { "num": 18, "name": "Norton-Cuffy", "pos": "DEF" },
+      { "num": 23, "name": "Targett", "pos": "DEF" },
+      { "num": 5, "name": "Morita", "pos": "MID" },
+      { "num": 8, "name": "Matazo", "pos": "MID" },
+      { "num": 27, "name": "Slater", "pos": "MID" },
+      { "num": 29, "name": "Gourna-Douath", "pos": "MID" },
+      { "num": 42, "name": "Iroegbunam", "pos": "MID" },
+      { "num": 7, "name": "Thomas", "pos": "FWD" },
+      { "num": 9, "name": "McBurnie", "pos": "FWD" },
+      { "num": 10, "name": "Belloumi", "pos": "FWD" },
+      { "num": 11, "name": "Gelhardt", "pos": "FWD" },
+      { "num": 50, "name": "Cho", "pos": "FWD" }
+    ]
+  },
+  "Ipswich Town": {
+    "color": "#0044a9",
+    "players": [
+      { "num": 1, "name": "Palmer", "pos": "GK" },
+      { "num": 37, "name": "Scherpen", "pos": "GK" },
+      { "num": 2, "name": "Furlong", "pos": "DEF" },
+      { "num": 3, "name": "Davis", "pos": "DEF" },
+      { "num": 6, "name": "Diop", "pos": "DEF" },
+      { "num": 24, "name": "Greaves", "pos": "DEF" },
+      { "num": 26, "name": "O'Shea", "pos": "DEF" },
+      { "num": 4, "name": "Kipré", "pos": "DEF" },
+      { "num": 5, "name": "Matusiwa", "pos": "MID" },
+      { "num": 10, "name": "Enciso", "pos": "MID" },
+      { "num": 12, "name": "Florentino", "pos": "MID" },
+      { "num": 23, "name": "Lukić", "pos": "MID" },
+      { "num": 25, "name": "Palacios", "pos": "MID" },
+      { "num": 7, "name": "Fatawu", "pos": "FWD" },
+      { "num": 9, "name": "Flemming", "pos": "FWD" },
+      { "num": 11, "name": "Philogene", "pos": "FWD" },
+      { "num": 38, "name": "Maeda", "pos": "FWD" },
+      { "num": 47, "name": "Clarke", "pos": "FWD" }
+    ]
+  },
+  "Leeds United": {
+    "color": "#1d428a",
+    "players": [
+      { "num": 1, "name": "Trafford", "pos": "GK" },
+      { "num": 16, "name": "Zetterer", "pos": "GK" },
+      { "num": 2, "name": "Bogle", "pos": "DEF" },
+      { "num": 3, "name": "Gudmundsson", "pos": "DEF" },
+      { "num": 6, "name": "Rodon", "pos": "DEF" },
+      { "num": 15, "name": "Bijol", "pos": "DEF" },
+      { "num": 24, "name": "Justin", "pos": "DEF" },
+      { "num": 30, "name": "Elvedi", "pos": "DEF" },
+      { "num": 4, "name": "Ampadu", "pos": "MID" },
+      { "num": 8, "name": "Longstaff", "pos": "MID" },
+      { "num": 11, "name": "Aaronson", "pos": "MID" },
+      { "num": 18, "name": "Stach", "pos": "MID" },
+      { "num": 22, "name": "Tanaka", "pos": "MID" },
+      { "num": 7, "name": "James", "pos": "FWD" },
+      { "num": 9, "name": "Calvert-Lewin", "pos": "FWD" },
+      { "num": 10, "name": "Wilson", "pos": "FWD" },
+      { "num": 14, "name": "Nmecha", "pos": "FWD" },
+      { "num": 19, "name": "Okafor", "pos": "FWD" }
     ]
   },
   "Liverpool": {
@@ -68,7 +346,8 @@
       { "num": 7, "name": "Ndiaye", "pos": "FWD" }
     ]
   },
-  "Manchester United": {
+
+    "Manchester United": {
     "color": "#da291c",
     "players": [
       { "num": 1, "name": "Lammens", "pos": "GK" },
@@ -89,6 +368,98 @@
       { "num": 30, "name": "Šeško", "pos": "FWD" },
       { "num": 10, "name": "Cunha", "pos": "FWD" },
       { "num": 19, "name": "Mbeumo", "pos": "FWD" }
+    ]
+  },
+  "Newcastle United": {
+    "color": "#241f20",
+    "players": [
+      { "num": 1, "name": "Pope", "pos": "GK" },
+      { "num": 21, "name": "Horníček", "pos": "GK" },
+      { "num": 2, "name": "Livramento", "pos": "DEF" },
+      { "num": 3, "name": "Hall", "pos": "DEF" },
+      { "num": 4, "name": "Botman", "pos": "DEF" },
+      { "num": 12, "name": "Thiaw", "pos": "DEF" },
+      { "num": 33, "name": "Burn", "pos": "DEF" },
+      { "num": 37, "name": "Dedić", "pos": "DEF" },
+      { "num": 6, "name": "Nico González", "pos": "MID" },
+      { "num": 7, "name": "Joelinton", "pos": "MID" },
+      { "num": 28, "name": "Willock", "pos": "MID" },
+      { "num": 41, "name": "Ramsey", "pos": "MID" },
+      { "num": 67, "name": "Miley", "pos": "MID" },
+      { "num": 9, "name": "Wissa", "pos": "FWD" },
+      { "num": 10, "name": "Osula", "pos": "FWD" },
+      { "num": 11, "name": "Barnes", "pos": "FWD" },
+      { "num": 19, "name": "Elanga", "pos": "FWD" },
+      { "num": 23, "name": "Murphy", "pos": "FWD" }
+    ]
+  },
+  "Nottingham Forest": {
+    "color": "#dd0000",
+    "players": [
+      { "num": 26, "name": "Sels", "pos": "GK" },
+      { "num": 12, "name": "John Victor", "pos": "GK" },
+      { "num": 2, "name": "Diomande", "pos": "DEF" },
+      { "num": 3, "name": "Williams", "pos": "DEF" },
+      { "num": 5, "name": "Murillo", "pos": "DEF" },
+      { "num": 27, "name": "Muñoz", "pos": "DEF" },
+      { "num": 31, "name": "Milenković", "pos": "DEF" },
+      { "num": 34, "name": "Aina", "pos": "DEF" },
+      { "num": 6, "name": "Sangaré", "pos": "MID" },
+      { "num": 8, "name": "Domínguez", "pos": "MID" },
+      { "num": 10, "name": "Gibbs-White", "pos": "MID" },
+      { "num": 21, "name": "Schlager", "pos": "MID" },
+      { "num": 24, "name": "McAtee", "pos": "MID" },
+      { "num": 7, "name": "Hudson-Odoi", "pos": "FWD" },
+      { "num": 9, "name": "Wood", "pos": "FWD" },
+      { "num": 14, "name": "Ndoye", "pos": "FWD" },
+      { "num": 15, "name": "Kalimuendo", "pos": "FWD" },
+      { "num": 19, "name": "Delap", "pos": "FWD" }
+    ]
+  },
+  "Sunderland": {
+    "color": "#eb172b",
+    "players": [
+      { "num": 22, "name": "Roefs", "pos": "GK" },
+      { "num": 21, "name": "Moore", "pos": "GK" },
+      { "num": 4, "name": "Danso", "pos": "DEF" },
+      { "num": 5, "name": "Ballard", "pos": "DEF" },
+      { "num": 15, "name": "Alderete", "pos": "DEF" },
+      { "num": 17, "name": "Reinildo", "pos": "DEF" },
+      { "num": 20, "name": "Mukiele", "pos": "DEF" },
+      { "num": 32, "name": "Hume", "pos": "DEF" },
+      { "num": 11, "name": "Rigg", "pos": "MID" },
+      { "num": 19, "name": "Diarra", "pos": "MID" },
+      { "num": 27, "name": "Sadiki", "pos": "MID" },
+      { "num": 28, "name": "Le Fée", "pos": "MID" },
+      { "num": 34, "name": "Xhaka", "pos": "MID" },
+      { "num": 7, "name": "Talbi", "pos": "FWD" },
+      { "num": 9, "name": "Brobbey", "pos": "FWD" },
+      { "num": 14, "name": "Mundle", "pos": "FWD" },
+      { "num": 18, "name": "Isidor", "pos": "FWD" },
+      { "num": 39, "name": "Fofana", "pos": "FWD" }
+    ]
+  },
+  "Tottenham Hotspur": {
+    "color": "#132257",
+    "players": [
+      { "num": 31, "name": "Kinský", "pos": "GK" },
+      { "num": 39, "name": "Dúbravka", "pos": "GK" },
+      { "num": 3, "name": "Robertson", "pos": "DEF" },
+      { "num": 5, "name": "Senesi", "pos": "DEF" },
+      { "num": 13, "name": "Udogie", "pos": "DEF" },
+      { "num": 23, "name": "Porro", "pos": "DEF" },
+      { "num": 37, "name": "Van de Ven", "pos": "DEF" },
+      { "num": 6, "name": "Van Hecke", "pos": "DEF" },
+      { "num": 7, "name": "Simons", "pos": "MID" },
+      { "num": 8, "name": "Gallagher", "pos": "MID" },
+      { "num": 10, "name": "Maddison", "pos": "MID" },
+      { "num": 16, "name": "Tonali", "pos": "MID" },
+      { "num": 30, "name": "Bentancur", "pos": "MID" },
+      { "num": 17, "name": "Savinho", "pos": "FWD" },
+      { "num": 19, "name": "Solanke", "pos": "FWD" },
+      { "num": 20, "name": "Kudus", "pos": "FWD" },
+      { "num": 21, "name": "Kulusevski", "pos": "FWD" },
+      { "num": 22, "name": "Marmoush", "pos": "FWD" }
     ]
   }
 }
