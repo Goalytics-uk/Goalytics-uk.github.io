@@ -1,1 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Goalytics — Football, analysed.</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo-dot"></span>
+      <h1>Goalytics</h1>
+      <span class="tagline">Football, analysed.</span>
+    </div>
 
+    <div class="controls">
+      <select id="club-select" aria-label="Select Club">
+        <option value="">Select a club...</option>
+      </select>
+
+      <select id="formation-select" aria-label="Select Formation">
+        <option value="4-2-3-1">4-2-3-1</option>
+        <option value="4-3-3">4-3-3</option>
+        <option value="4-4-2">4-4-2</option>
+        <option value="3-5-2">3-5-2</option>
+      </select>
+
+      <button id="reset-btn" type="button">Reset Pitch</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="squad-panel">
+      <h2>Squad</h2>
+      <p class="helper-text">Choose a club above to load real players.</p>
+      <ul id="squad-list" class="squad-list"></ul>
+    </aside>
+
+    <section class="pitch-container">
+      <div id="pitch" class="pitch">
+        <div class="halfway-line"></div>
+        <div class="center-circle"></div>
+        <div class="center-spot"></div>
+        <div class="penalty-box top"></div>
+        <div class="penalty-box bottom"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
