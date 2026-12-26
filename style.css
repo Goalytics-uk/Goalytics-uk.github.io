@@ -451,3 +451,204 @@ button:hover {
 @media (max-width: 768px) {
   .workspace { grid-template-columns: 1fr; }
 }
+
+/* CAREER HUB */
+.career-hub {
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.hub-header {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.hub-club-info {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.club-swatch {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  border: 2px solid #ffffff;
+}
+
+.hub-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hub-tab.active {
+  background-color: var(--accent);
+  color: #0b0f19;
+  font-weight: 700;
+  border-color: var(--accent);
+}
+
+.danger-btn {
+  border-color: #ef4444;
+  color: #f87171;
+}
+
+.danger-btn:hover {
+  background-color: rgba(239, 68, 68, 0.15);
+  border-color: #ef4444;
+}
+
+.hub-content {
+  display: none;
+}
+
+.hub-content.active-tab {
+  display: block;
+}
+
+.central-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.hub-card {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px;
+}
+
+.matchup-box {
+  margin: 16px 0;
+  padding: 18px;
+  background-color: var(--bg-main);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-align: center;
+}
+
+.matchup-teams {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.task-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.task-item {
+  background-color: var(--bg-main);
+  border-left: 3px solid var(--accent);
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.task-item.warn {
+  border-left-color: #f59e0b;
+}
+
+.fixtures-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.fixture-pill {
+  background-color: var(--bg-main);
+  border: 1px solid var(--border);
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* CAREER SQUAD GRID */
+.career-squad-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.player-card {
+  background-color: var(--bg-main);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.player-card.starter {
+  border-color: var(--accent);
+  background-color: rgba(16, 185, 129, 0.08);
+}
+
+.player-card.injured {
+  border-color: #ef4444;
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.injury-tag {
+  font-size: 0.72rem;
+  background-color: rgba(239, 68, 68, 0.2);
+  color: #fca5a5;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+/* LEAGUE TABLE */
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.league-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.92rem;
+}
+
+.league-table th, .league-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.league-table th {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+
+.league-table tr.user-row {
+  background-color: rgba(16, 185, 129, 0.14);
+  font-weight: 700;
+}
+
+@media (max-width: 768px) {
+  .central-grid { grid-template-columns: 1fr; }
+}
