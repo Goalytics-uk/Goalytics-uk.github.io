@@ -18,6 +18,7 @@
       <button class="nav-btn active" data-view="home-view">Home</button>
       <button class="nav-btn" data-view="board-view">Tactical Board</button>
       <button class="nav-btn" data-view="career-view">Career Mode</button>
+      <button class="nav-btn" data-view="ttt-view">PL Tic-Tac-Toe</button>
     </nav>
   </header>
 
@@ -41,6 +42,13 @@
           <h3>Career Mode</h3>
           <p>Manage a real club or build your own custom team. Handle injuries, make live mid-match decisions, and chase the title.</p>
           <span class="card-action">Start Career &rarr;</span>
+        </div>
+
+        <div class="mode-card" id="launch-ttt">
+          <div class="card-tag">2-PLAYER &bull; PASS &amp; PLAY</div>
+          <h3>PL Tic-Tac-Toe</h3>
+          <p>Challenge a friend on one device. Name real 2026/27 Premier League players matching club and position to get 3 in a row.</p>
+          <span class="card-action">Play With a Friend &rarr;</span>
         </div>
       </div>
     </div>
@@ -287,6 +295,40 @@
             </div>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+    <!-- VIEW 4: PL TIC-TAC-TOE (2-PLAYER) -->
+  <section id="ttt-view" class="view">
+    <div class="ttt-container">
+      <div class="ttt-header">
+        <div>
+          <span class="card-tag">2-PLAYER PASS &amp; PLAY</span>
+          <h2>Premier League Tic-Tac-Toe</h2>
+        </div>
+        <button type="button" id="ttt-new-btn">New Board</button>
+      </div>
+
+      <div id="ttt-status-bar" class="ttt-status-bar">
+        <span id="ttt-turn-indicator">Player 1's Turn (X)</span>
+        <button type="button" id="ttt-skip-btn" class="danger-btn" style="padding: 5px 10px; font-size: 0.8rem;">Pass Turn</button>
+      </div>
+
+      <div id="ttt-grid" class="ttt-grid"></div>
+
+      <!-- Guess Input Box (appears when a cell is clicked) -->
+      <div id="ttt-guess-box" class="ttt-guess-box hidden">
+        <div class="ttt-guess-top">
+          <strong id="ttt-cell-prompt">Club + Position</strong>
+          <button type="button" id="ttt-cancel-guess" style="padding: 4px 8px; font-size: 0.78rem;">Cancel</button>
+        </div>
+        <div class="ttt-input-row">
+          <input type="text" id="ttt-player-input" list="ttt-player-datalist" placeholder="Type player surname (e.g. Saka)..." autocomplete="off" />
+          <datalist id="ttt-player-datalist"></datalist>
+          <button type="button" id="ttt-submit-guess" class="primary-btn" style="margin-top: 0; padding: 10px 16px;">Lock In</button>
+        </div>
+        <p id="ttt-feedback" class="helper-text" style="margin-top: 8px; margin-bottom: 0;"></p>
       </div>
     </div>
   </section>
