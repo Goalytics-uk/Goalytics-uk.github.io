@@ -7,46 +7,121 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <!-- TOP NAVIGATION -->
   <header class="topbar">
-    <div class="brand">
+    <div class="brand" id="home-link" style="cursor: pointer;">
       <span class="logo-dot"></span>
       <h1>Goalytics</h1>
       <span class="tagline">Football, analysed.</span>
     </div>
 
-    <div class="controls">
-      <select id="club-select" aria-label="Select Club">
-        <option value="">Select a club...</option>
-      </select>
-
-      <select id="formation-select" aria-label="Select Formation">
-        <option value="4-2-3-1">4-2-3-1</option>
-        <option value="4-3-3">4-3-3</option>
-        <option value="4-4-2">4-4-2</option>
-        <option value="3-5-2">3-5-2</option>
-      </select>
-
-      <button id="reset-btn" type="button">Reset Pitch</button>
-    </div>
+    <nav class="main-nav">
+      <button class="nav-btn active" data-view="home-view">Home</button>
+      <button class="nav-btn" data-view="board-view">Tactical Board</button>
+      <button class="nav-btn" data-view="career-view">Career Mode</button>
+    </nav>
   </header>
 
-  <main class="workspace">
-    <aside class="squad-panel">
-      <h2>Squad</h2>
-      <p class="helper-text">Choose a club above to load real players.</p>
-      <ul id="squad-list" class="squad-list"></ul>
-    </aside>
+  <!-- VIEW 1: HOME SCREEN -->
+  <section id="home-view" class="view active-view home-screen">
+    <div class="hero-content">
+      <span class="hero-badge">2026/27 SEASON EDITION</span>
+      <h2>Master the Pitch. <span class="text-accent">Manage the Season.</span></h2>
+      <p>Analyze real Premier League squads on an interactive tactical board, or take the hot seat in Career Mode with live FC-style match simulation.</p>
+      
+      <div class="mode-cards">
+        <div class="mode-card" id="launch-board">
+          <div class="card-tag">ANALYSIS TOOL</div>
+          <h3>Tactical Board</h3>
+          <p>Select any 2026/27 Premier League club, test formations, and drag players into custom tactical shapes.</p>
+          <span class="card-action">Open Tactical Board &rarr;</span>
+        </div>
 
-    <section class="pitch-container">
-      <div id="pitch" class="pitch">
-        <div class="halfway-line"></div>
-        <div class="center-circle"></div>
-        <div class="center-spot"></div>
-        <div class="penalty-box top"></div>
-        <div class="penalty-box bottom"></div>
+        <div class="mode-card featured" id="launch-career">
+          <div class="card-tag">NEW &bull; MANAGER SIM</div>
+          <h3>Career Mode</h3>
+          <p>Manage a real club or build your own custom team. Handle injuries, make live mid-match decisions, and chase the title.</p>
+          <span class="card-action">Start Career &rarr;</span>
+        </div>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
+
+  <!-- VIEW 2: TACTICAL BOARD -->
+  <section id="board-view" class="view">
+    <div class="sub-bar">
+      <div class="controls">
+        <select id="club-select" aria-label="Select Club">
+          <option value="">Select a club...</option>
+        </select>
+        <select id="formation-select" aria-label="Select Formation">
+          <option value="4-2-3-1">4-2-3-1</option>
+          <option value="4-3-3">4-3-3</option>
+          <option value="4-4-2">4-4-2</option>
+          <option value="3-5-2">3-5-2</option>
+        </select>
+        <button id="reset-btn" type="button">Reset Pitch</button>
+      </div>
+    </div>
+
+    <main class="workspace">
+      <aside class="squad-panel">
+        <h2>Squad</h2>
+        <p class="helper-text">Choose a club above to load real players.</p>
+        <ul id="squad-list" class="squad-list"></ul>
+      </aside>
+
+      <section class="pitch-container">
+        <div id="pitch" class="pitch">
+          <div class="halfway-line"></div>
+          <div class="center-circle"></div>
+          <div class="center-spot"></div>
+          <div class="penalty-box top"></div>
+          <div class="penalty-box bottom"></div>
+        </div>
+      </section>
+    </main>
+  </section>
+
+  <!-- VIEW 3: CAREER MODE SETUP & HUB -->
+  <section id="career-view" class="view">
+    <div id="career-setup" class="career-setup">
+      <h2>Create Your Manager Career</h2>
+      <p class="helper-text">Choose how you want to enter the 2026/27 season.</p>
+
+      <div class="setup-toggle">
+        <button type="button" id="opt-real-btn" class="toggle-btn active">Existing Club</button>
+        <button type="button" id="opt-custom-btn" class="toggle-btn">Create Custom Club</button>
+      </div>
+
+      <!-- Existing Club Form -->
+      <div id="real-club-form" class="setup-box">
+        <label>Select Club</label>
+        <select id="career-club-select"></select>
+        <p class="league-note">Assigned League: <strong>Premier League</strong></p>
+        <button type="button" id="start-real-career" class="primary-btn">Take Charge &rarr;</button>
+      </div>
+
+      <!-- Custom Club Form -->
+      <div id="custom-club-form" class="setup-box hidden">
+        <label>Club Name</label>
+        <input type="text" id="custom-team-name" placeholder="e.g. Cambridge Athletic" maxlength="24" />
+        
+        <label>Jersey Primary Colour</label>
+        <input type="color" id="custom-team-color" value="#10b981" />
+
+        <label>Select League</label>
+        <select id="custom-league-select">
+          <option value="Premier League">Premier League (England)</option>
+        </select>
+
+        <button type="button" id="start-custom-career" class="primary-btn">Create Club & Start &rarr;</button>
+      </div>
+    </div>
+
+    <!-- Placeholder for Stage 2 Manager Hub -->
+    <div id="career-hub" class="career-hub hidden"></div>
+  </section>
 
   <script src="app.js"></script>
 </body>
