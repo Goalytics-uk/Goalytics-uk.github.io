@@ -429,7 +429,10 @@ function startInteractiveMatch(fixture) {
     subsLeft: 5,
     activePlayers,
     benchPlayers,
-    decisionTriggered: false,
+    decisionsCount: 0,
+    maxDecisions: 3,
+    lastDecisionMin: 0,
+    usedScenarios: [],
     attackBoost: 0,
     defenseBoost: 0,
     redCardRisk: false
@@ -494,7 +497,13 @@ function runSimLoop() {
     document.getElementById("sb-clock").textContent = simState.minute + "'";
     animatePitchAction();
 
-    if (!simState.decisionTriggered && simState.minute >= 58 && Math.random() < 0.25) {
+    const canTrigger =
+      simState.decisionsCount < simState.maxDecisions &&
+      simState.minute >= 22 &&
+      simState.minute <= 84 &&
+      simState.minute - simState.lastDecisionMin >= 20;
+
+    if (canTrigger && Math.random() < 0.18) {
       triggerTacticalDecision();
       return;
     }
@@ -564,51 +573,176 @@ function logSimEvent(text) {
   document.getElementById("sim-events-log").prepend(li);
 }
 
+const CLUB_SPECIAL_SCENARIOS = {
+  "Manchester United": {
+    id: "utd-fergie",
+    title: "Theatre of Dreams Push!",
+    text: "The Stretford End is roaring! Push your full-backs into the opposition box for a classic late United surge?",
+    yesLog: "All-out United attack! Full-backs bombing forward.",
+    noLog: "Keeping a disciplined shape to avoid getting caught on the break.",
+    onYes: s => { s.attackBoost += 0.016; s.defenseBoost -= 0.005; },
+    onNo: s => { s.defenseBoost += 0.006; }
+  },
+  "Arsenal": {
+    id: "ars-setpiece",
+    title: "Set-Piece Routine!",
+    text: "Your set-piece coach signals a rehearsed near-post corner routine. Send both centre-backs up to crowd the keeper?",
+    yesLog: "Centre-backs packed into the six-yard box for the corner!",
+    noLog: "Playing it short to keep possession and control tempo.",
+    onYes: s => { s.attackBoost += 0.014; },
+    onNo: s => { s.defenseBoost += 0.007; }
+  },
+  "Liverpool": {
+    id: "liv-gegenpress",
+    title: "Gegenpress Trigger!",
+    text: `${simState ? simState.oppName : "The opposition"} are struggling to play out from the back. Trigger an intense 10-minute heavy-metal press?`,
+    yesLog: "Relentless Liverpool counter-press activated!",
+    noLog: "Conserving energy in a compact mid-block.",
+    onYes: s => { s.attackBoost += 0.015; s.defenseBoost -= 0.004; },
+    onNo: s => { s.defenseBoost += 0.008; }
+  },
+  "Manchester City": {
+    id: "mci-halfspace",
+    title: "Overload the Half-Spaces!",
+    text: "Your assistant suggests inverting a full-back into midfield to suffocate possession and pin them in. Make the tweak?",
+    yesLog: "Inverted full-back tucked in — City dominating the ball.",
+    noLog: "Keeping natural width on both flanks.",
+    onYes: s => { s.attackBoost += 0.013; s.defenseBoost += 0.004; },
+    onNo: s => { s.attackBoost += 0.005; }
+  },
+  "Chelsea": {
+    id: "che-transition",
+    title: "Lightning Counter-Attack!",
+    text: "Space is opening up behind their high defensive line. Instruct your wingers to stay high and cheat on the transition?",
+    yesLog: "Wingers staying high to exploit space in behind!",
+    noLog: "Tracking back to double up on their wide players.",
+    onYes: s => { s.attackBoost += 0.014; },
+    onNo: s => { s.defenseBoost += 0.009; }
+  },
+  "Tottenham Hotspur": {
+    id: "tot-highline",
+    title: "Brave High Line!",
+    text: "The opposition keeps hitting long balls over the top. Hold the ultra-high offside trap or drop 10 yards deeper?",
+    yesLog: "Holding the high line — squeezing every inch of the pitch!",
+    noLog: "Defensive line dropped deeper to cut out balls in behind.",
+    onYes: s => { s.attackBoost += 0.012; s.defenseBoost -= 0.005; },
+    onNo: s => { s.defenseBoost += 0.011; }
+  }
+};
+
 function triggerTacticalDecision() {
   simState.paused = true;
-  simState.decisionTriggered = true;
+  simState.decisionsCount++;
+  simState.lastDecisionMin = simState.minute;
 
-  const defender = simState.activePlayers.find(p => p.pos === "DEF") || simState.activePlayers[1];
-  const benchSub = simState.benchPlayers[0];
   const userGoals = simState.isUserHome ? simState.homeGoals : simState.awayGoals;
   const oppGoals = simState.isUserHome ? simState.awayGoals : simState.homeGoals;
+  const outfielders = simState.activePlayers.filter(p => p.pos !== "GK");
+  const defender = simState.activePlayers.find(p => p.pos === "DEF") || outfielders[0];
+  const starAttacker = simState.activePlayers.find(p => p.pos === "FWD" || p.pos === "MID") || outfielders[0];
+
+  // Match an outfield bench player (never sub a GK onto an outfield spot!)
+  const outfieldBench = simState.benchPlayers.filter(p => p.pos !== "GK");
+  const samePosSub = outfieldBench.find(p => p.pos === defender.pos) || outfieldBench[0];
+  const freshAttackerSub = outfieldBench.find(p => p.pos === "FWD" || p.pos === "MID") || outfieldBench[0];
+
+  const pool = [];
+
+  // 1. Club-specific curated scenario
+  const clubSpecial = CLUB_SPECIAL_SCENARIOS[careerState.teamName];
+  if (clubSpecial) {
+    pool.push(clubSpecial);
+  }
+
+  // 2. Yellow card scenario (only if an outfield sub is available)
+  if (samePosSub && simState.subsLeft > 0) {
+    pool.push({
+      id: "yellow-card",
+      title: "Yellow Card Warning!",
+      text: `${defender.name} is on a booking and mistiming tackles against ${simState.oppName}. Bring on ${samePosSub.name} (${samePosSub.pos}) now?`,
+      yesLog: `Smart sub! ${samePosSub.name} replaces booked ${defender.name}.`,
+      noLog: `Risky call — ${defender.name} stays on despite the yellow card.`,
+      onYes: s => { executeSub(defender.num, samePosSub.num); s.defenseBoost += 0.006; },
+      onNo: s => { s.redCardRisk = true; }
+    });
+  }
+
+  // 3. Fresh legs scenario (minute 60+)
+  if (simState.minute >= 60 && freshAttackerSub && simState.subsLeft > 0) {
+    pool.push({
+      id: "fresh-legs",
+      title: "Tired Legs in Attack",
+      text: `${starAttacker.name} is losing pace after pressing all match. Unleash fresh legs with ${freshAttackerSub.name} for the final stretch?`,
+      yesLog: `Fresh energy! ${freshAttackerSub.name} injects pace into the attack.`,
+      noLog: `Keeping ${starAttacker.name} on for one big moment of quality.`,
+      onYes: s => { executeSub(starAttacker.num, freshAttackerSub.num); s.attackBoost += 0.011; },
+      onNo: s => { s.attackBoost += 0.003; }
+    });
+  }
+
+  // 4. Free-kick / set-piece gamble
+  pool.push({
+    id: "free-kick",
+    title: "Edge-of-the-Box Free Kick!",
+    text: `${starAttacker.name} wins a dangerous free kick 22 yards out! Let ${starAttacker.name} shoot directly, or work a safe short pass?`,
+    yesLog: `${starAttacker.name} steps up and whips a venomous strike toward goal!`,
+    noLog: `${careerState.teamName} recycle possession patiently around the box.`,
+    onYes: s => {
+      if (Math.random() < 0.35) {
+        if (s.isUserHome) s.homeGoals++; else s.awayGoals++;
+        updateScoreboard();
+        logSimEvent(`${s.minute}' SCREAMER! ${starAttacker.name} curls the free kick into the top corner!`);
+      } else {
+        s.attackBoost += 0.008;
+      }
+    },
+    onNo: s => { s.defenseBoost += 0.006; }
+  });
+
+  // 5. Scoreline-dependent tactical dilemma
+  if (userGoals > oppGoals) {
+    pool.push({
+      id: "protect-lead",
+      title: "Protect the Lead?",
+      text: `${simState.oppName} have thrown an extra striker on. Drop into a compact 5-man backline to see out the win?`,
+      yesLog: "Compact low block set — frustrating the opposition!",
+      noLog: "Refusing to sit back — hunting for a killer goal.",
+      onYes: s => { s.defenseBoost += 0.014; s.attackBoost -= 0.006; },
+      onNo: s => { s.attackBoost += 0.008; s.defenseBoost -= 0.004; }
+    });
+  } else {
+    pool.push({
+      id: "chase-game",
+      title: "Overload the Box?",
+      text: `${simState.oppName} are sitting deep in a low block. Commit an extra midfielder into the penalty area to force a breakthrough?`,
+      yesLog: "Extra bodies flooding the box for the equalizer/winner!",
+      noLog: "Staying patient and probing from wide areas.",
+      onYes: s => { s.attackBoost += 0.015; s.defenseBoost -= 0.005; },
+      onNo: s => { s.defenseBoost += 0.005; }
+    });
+  }
+
+  // Filter out scenarios already used in this match
+  const available = pool.filter(item => !simState.usedScenarios.includes(item.id));
+  const chosen = available[Math.floor(Math.random() * available.length)] || pool[0];
+  simState.usedScenarios.push(chosen.id);
 
   const overlay = document.getElementById("decision-overlay");
   document.getElementById("decision-min").textContent = simState.minute + "'";
+  document.getElementById("decision-title").textContent = chosen.title;
+  document.getElementById("decision-text").textContent = chosen.text;
 
-  if (benchSub && simState.subsLeft > 0) {
-    document.getElementById("decision-title").textContent = "Yellow Card Warning!";
-    document.getElementById("decision-text").textContent =
-      `${defender.name} is on a yellow card and mistiming tackles. Substitute him off for ${benchSub.name} now?`;
+  document.getElementById("decision-yes-btn").onclick = () => {
+    chosen.onYes(simState);
+    logSimEvent(`${simState.minute}' ${chosen.yesLog}`);
+    resumeFromDecision();
+  };
 
-    document.getElementById("decision-yes-btn").onclick = () => {
-      executeSub(defender.num, benchSub.num);
-      simState.defenseBoost += 0.005;
-      logSimEvent(`${simState.minute}' Smart sub! ${benchSub.name} replaces booked ${defender.name}.`);
-      resumeFromDecision();
-    };
-    document.getElementById("decision-no-btn").onclick = () => {
-      simState.redCardRisk = true;
-      logSimEvent(`${simState.minute}' Risky call — ${defender.name} stays on despite the booking.`);
-      resumeFromDecision();
-    };
-  } else {
-    const trailing = userGoals <= oppGoals;
-    document.getElementById("decision-title").textContent = trailing ? "Push Numbers Forward?" : "Hold the Shape?";
-    document.getElementById("decision-text").textContent = trailing
-      ? "The opposition is dropping deep. Commit extra midfielders into the box for the final push?"
-      : "The opposition is throwing strikers forward. Drop into a compact low block to protect the result?";
-
-    document.getElementById("decision-yes-btn").onclick = () => {
-      if (trailing) simState.attackBoost += 0.014; else simState.defenseBoost += 0.012;
-      logSimEvent(`${simState.minute}' Tactical switch applied from the touchline!`);
-      resumeFromDecision();
-    };
-    document.getElementById("decision-no-btn").onclick = () => {
-      logSimEvent(`${simState.minute}' Manager sticks with the current game plan.`);
-      resumeFromDecision();
-    };
-  }
+  document.getElementById("decision-no-btn").onclick = () => {
+    chosen.onNo(simState);
+    logSimEvent(`${simState.minute}' ${chosen.noLog}`);
+    resumeFromDecision();
+  };
 
   overlay.classList.remove("hidden");
 }
