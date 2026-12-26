@@ -875,3 +875,20 @@ button:hover {
 @media (max-width: 768px) {
   .sim-main { grid-template-columns: 1fr; }
 }
+
+/* FIX: Keep Scoreboard Visible & Fit Chromebook Screen */
+.match-modal {
+  align-items: flex-start;
+  padding: 12px;
+}
+
+.scoreboard {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  padding: 10px 20px;
+}
+
+.sim-pitch {
+  max-width: 340px;
+}
