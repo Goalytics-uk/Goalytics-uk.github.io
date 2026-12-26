@@ -652,3 +652,226 @@ button:hover {
 @media (max-width: 768px) {
   .central-grid { grid-template-columns: 1fr; }
 }
+
+/* STAGE 3: INTERACTIVE MATCH SIM */
+.match-modal {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(7, 10, 18, 0.94);
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.sim-container {
+  position: relative;
+  width: 100%;
+  max-width: 1020px;
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
+}
+
+.scoreboard {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  background-color: #090d16;
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sb-team {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.sb-team.away {
+  justify-content: flex-end;
+}
+
+.sb-swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+}
+
+.sb-center {
+  text-align: center;
+  padding: 0 20px;
+}
+
+.sb-score {
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.sb-clock {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.sim-ticker-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px;
+  background-color: var(--bg-main);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.sim-commentary {
+  font-size: 0.9rem;
+  color: var(--text-main);
+  font-weight: 500;
+}
+
+.sim-speed-btns {
+  display: flex;
+  gap: 6px;
+}
+
+.sim-speed-btns button.active {
+  background-color: var(--accent);
+  color: #0b0f19;
+  font-weight: 700;
+  border-color: var(--accent);
+}
+
+.sim-main {
+  display: grid;
+  grid-template-columns: 1fr 310px;
+  gap: 16px;
+  padding: 18px;
+}
+
+.sim-pitch-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.sim-pitch {
+  max-width: 430px;
+}
+
+.sim-dot {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  color: #ffffff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translate(-50%, -50%);
+  transition: left 0.45s ease, top 0.45s ease;
+  z-index: 5;
+}
+
+.sim-ball {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background-color: #ffffff;
+  border: 1.5px solid #000000;
+  border-radius: 50%;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  transition: left 0.4s ease, top 0.4s ease;
+  z-index: 8;
+}
+
+.sim-controls-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sim-box {
+  background-color: var(--bg-main);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sim-box label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.sim-events-log {
+  list-style: none;
+  max-height: 130px;
+  overflow-y: auto;
+  font-size: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: var(--text-muted);
+}
+
+.decision-overlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(11, 15, 25, 0.86);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 20;
+}
+
+.decision-card {
+  max-width: 440px;
+  background-color: var(--bg-panel);
+  border: 2px solid var(--accent);
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+}
+
+.decision-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+}
+
+.decision-card p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.decision-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+@media (max-width: 768px) {
+  .sim-main { grid-template-columns: 1fr; }
+}
