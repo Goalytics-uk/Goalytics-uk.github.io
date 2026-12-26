@@ -389,3 +389,343 @@ function renderLeagueTable() {
     `;
   });
 }
+
+// --- STAGE 3: FC24-STYLE INTERACTIVE MATCH SIM ---
+let simState = null;
+let simTimer = null;
+
+document.getElementById("play-match-btn").addEventListener("click", () => {
+  if (careerState.startingXI.length < 11) {
+    alert("Select 11 fit players in Squad & Lineup before kick-off!");
+    return;
+  }
+  const nextFix = careerState.fixtures.find(f => !f.played);
+  if (nextFix) startInteractiveMatch(nextFix);
+});
+
+function startInteractiveMatch(fixture) {
+  const isUserHome = fixture.home === careerState.teamName;
+  const oppName = isUserHome ? fixture.away : fixture.home;
+  const oppColor = clubsData[oppName] ? clubsData[oppName].color : "#64748b";
+
+  const activePlayers = careerState.startingXI.map(num =>
+    careerState.squad.find(p => p.num === num)
+  );
+  const benchPlayers = careerState.squad.filter(
+    p => !careerState.startingXI.includes(p.num) && p.injuredWeeks === 0
+  );
+
+  simState = {
+    fixture,
+    isUserHome,
+    oppName,
+    minute: 0,
+    homeGoals: 0,
+    awayGoals: 0,
+    speed: 1,
+    paused: false,
+    formation: "4-2-3-1",
+    playstyle: "balanced",
+    subsLeft: 5,
+    activePlayers,
+    benchPlayers,
+    decisionTriggered: false,
+    attackBoost: 0,
+    defenseBoost: 0,
+    redCardRisk: false
+  };
+
+  document.getElementById("sb-home-name").textContent = fixture.home;
+  document.getElementById("sb-away-name").textContent = fixture.away;
+  document.getElementById("sb-home-swatch").style.backgroundColor = isUserHome ? careerState.color : oppColor;
+  document.getElementById("sb-away-swatch").style.backgroundColor = isUserHome ? oppColor : careerState.color;
+  document.getElementById("sb-home-goals").textContent = "0";
+  document.getElementById("sb-away-goals").textContent = "0";
+  document.getElementById("sb-clock").textContent = "0'";
+  document.getElementById("subs-left").textContent = "5";
+  document.getElementById("sim-events-log").innerHTML = "";
+  document.getElementById("sim-finish-btn").classList.add("hidden");
+  document.getElementById("decision-overlay").classList.add("hidden");
+  document.getElementById("sim-commentary").textContent = "Kick-off! The referee blows the whistle.";
+
+  refreshSubDropdowns();
+  renderSimPitchDots();
+  document.getElementById("match-sim-modal").classList.remove("hidden");
+  runSimLoop();
+}
+
+function renderSimPitchDots() {
+  const simPitch = document.getElementById("sim-pitch");
+  simPitch.querySelectorAll(".sim-dot").forEach(d => d.remove());
+
+  const coords = FORMATIONS[simState.formation];
+  const oppColor = clubsData[simState.oppName] ? clubsData[simState.oppName].color : "#64748b";
+
+  simState.activePlayers.forEach((p, i) => {
+    const pos = coords[i] || { x: 50, y: 50 };
+    const dot = document.createElement("div");
+    dot.className = "sim-dot user-dot";
+    dot.style.backgroundColor = careerState.color;
+    dot.style.left = pos.x + "%";
+    dot.style.top = pos.y + "%";
+    dot.textContent = p.num;
+    simPitch.appendChild(dot);
+  });
+
+  FORMATIONS["4-3-3"].forEach((pos, i) => {
+    const dot = document.createElement("div");
+    dot.className = "sim-dot opp-dot";
+    dot.style.backgroundColor = oppColor;
+    dot.style.left = (100 - pos.x) + "%";
+    dot.style.top = (100 - pos.y) + "%";
+    dot.textContent = i + 1;
+    simPitch.appendChild(dot);
+  });
+}
+
+function runSimLoop() {
+  clearInterval(simTimer);
+  const intervalMs = simState.speed === 2 ? 220 : 450;
+
+  simTimer = setInterval(() => {
+    if (simState.paused) return;
+
+    simState.minute += 1;
+    document.getElementById("sb-clock").textContent = simState.minute + "'";
+    animatePitchAction();
+
+    if (!simState.decisionTriggered && simState.minute >= 58 && Math.random() < 0.25) {
+      triggerTacticalDecision();
+      return;
+    }
+
+    simulateMinuteEvents();
+
+    if (simState.minute >= 90) {
+      clearInterval(simTimer);
+      document.getElementById("sb-clock").textContent = "FT";
+      document.getElementById("sim-commentary").textContent = "Full-Time! What a contest.";
+      document.getElementById("sim-finish-btn").classList.remove("hidden");
+    }
+  }, intervalMs);
+}
+
+function animatePitchAction() {
+  const ball = document.getElementById("sim-ball");
+  const shiftY = simState.playstyle === "high-press" ? -10 : simState.playstyle === "park-bus" ? 10 : 0;
+  const ballX = 20 + Math.random() * 60;
+  const ballY = Math.max(12, Math.min(88, 25 + Math.random() * 50 + shiftY));
+
+  ball.style.left = ballX + "%";
+  ball.style.top = ballY + "%";
+
+  document.querySelectorAll(".user-dot").forEach(dot => {
+    const baseLeft = parseFloat(dot.style.left);
+    const jitter = (Math.random() - 0.5) * 6;
+    dot.style.left = Math.max(8, Math.min(92, baseLeft + jitter)) + "%";
+  });
+}
+
+function simulateMinuteEvents() {
+  let userGoalChance = 0.022 + simState.attackBoost;
+  let oppGoalChance = 0.022 - simState.defenseBoost;
+
+  if (simState.playstyle === "high-press") { userGoalChance += 0.012; oppGoalChance += 0.009; }
+  if (simState.playstyle === "counter") { userGoalChance += 0.006; oppGoalChance -= 0.003; }
+  if (simState.playstyle === "park-bus") { userGoalChance -= 0.010; oppGoalChance -= 0.011; }
+  if (simState.redCardRisk && Math.random() < 0.025) {
+    simState.redCardRisk = false;
+    oppGoalChance += 0.015;
+    logSimEvent(`${simState.minute}' RED CARD! Second yellow! Down to 10 men!`);
+  }
+
+  if (Math.random() < userGoalChance) {
+    const scorers = simState.activePlayers.filter(p => p.pos !== "GK");
+    const scorer = scorers[Math.floor(Math.random() * scorers.length)];
+    if (simState.isUserHome) simState.homeGoals++; else simState.awayGoals++;
+    updateScoreboard();
+    logSimEvent(`${simState.minute}' GOAL! ${scorer.name} finishes brilliantly for ${careerState.teamName}!`);
+  } else if (Math.random() < oppGoalChance) {
+    if (simState.isUserHome) simState.awayGoals++; else simState.homeGoals++;
+    updateScoreboard();
+    logSimEvent(`${simState.minute}' GOAL! ${simState.oppName} break through and score.`);
+  }
+}
+
+function updateScoreboard() {
+  document.getElementById("sb-home-goals").textContent = simState.homeGoals;
+  document.getElementById("sb-away-goals").textContent = simState.awayGoals;
+}
+
+function logSimEvent(text) {
+  document.getElementById("sim-commentary").textContent = text;
+  const li = document.createElement("li");
+  li.textContent = text;
+  document.getElementById("sim-events-log").prepend(li);
+}
+
+function triggerTacticalDecision() {
+  simState.paused = true;
+  simState.decisionTriggered = true;
+
+  const defender = simState.activePlayers.find(p => p.pos === "DEF") || simState.activePlayers[1];
+  const benchSub = simState.benchPlayers[0];
+  const userGoals = simState.isUserHome ? simState.homeGoals : simState.awayGoals;
+  const oppGoals = simState.isUserHome ? simState.awayGoals : simState.homeGoals;
+
+  const overlay = document.getElementById("decision-overlay");
+  document.getElementById("decision-min").textContent = simState.minute + "'";
+
+  if (benchSub && simState.subsLeft > 0) {
+    document.getElementById("decision-title").textContent = "Yellow Card Warning!";
+    document.getElementById("decision-text").textContent =
+      `${defender.name} is on a yellow card and mistiming tackles. Substitute him off for ${benchSub.name} now?`;
+
+    document.getElementById("decision-yes-btn").onclick = () => {
+      executeSub(defender.num, benchSub.num);
+      simState.defenseBoost += 0.005;
+      logSimEvent(`${simState.minute}' Smart sub! ${benchSub.name} replaces booked ${defender.name}.`);
+      resumeFromDecision();
+    };
+    document.getElementById("decision-no-btn").onclick = () => {
+      simState.redCardRisk = true;
+      logSimEvent(`${simState.minute}' Risky call — ${defender.name} stays on despite the booking.`);
+      resumeFromDecision();
+    };
+  } else {
+    const trailing = userGoals <= oppGoals;
+    document.getElementById("decision-title").textContent = trailing ? "Push Numbers Forward?" : "Hold the Shape?";
+    document.getElementById("decision-text").textContent = trailing
+      ? "The opposition is dropping deep. Commit extra midfielders into the box for the final push?"
+      : "The opposition is throwing strikers forward. Drop into a compact low block to protect the result?";
+
+    document.getElementById("decision-yes-btn").onclick = () => {
+      if (trailing) simState.attackBoost += 0.014; else simState.defenseBoost += 0.012;
+      logSimEvent(`${simState.minute}' Tactical switch applied from the touchline!`);
+      resumeFromDecision();
+    };
+    document.getElementById("decision-no-btn").onclick = () => {
+      logSimEvent(`${simState.minute}' Manager sticks with the current game plan.`);
+      resumeFromDecision();
+    };
+  }
+
+  overlay.classList.remove("hidden");
+}
+
+function resumeFromDecision() {
+  document.getElementById("decision-overlay").classList.add("hidden");
+  simState.paused = false;
+}
+
+document.getElementById("sim-pause-btn").addEventListener("click", () => { simState.paused = true; });
+document.getElementById("sim-1x-btn").addEventListener("click", e => {
+  simState.paused = false; simState.speed = 1;
+  document.querySelectorAll(".sim-speed-btns button").forEach(b => b.classList.remove("active"));
+  e.target.classList.add("active");
+  runSimLoop();
+});
+document.getElementById("sim-2x-btn").addEventListener("click", e => {
+  simState.paused = false; simState.speed = 2;
+  document.querySelectorAll(".sim-speed-btns button").forEach(b => b.classList.remove("active"));
+  e.target.classList.add("active");
+  runSimLoop();
+});
+
+document.getElementById("sim-formation").addEventListener("change", e => {
+  simState.formation = e.target.value;
+  renderSimPitchDots();
+  logSimEvent(`${simState.minute}' Formation changed to ${simState.formation}.`);
+});
+
+document.getElementById("sim-playstyle").addEventListener("change", e => {
+  simState.playstyle = e.target.value;
+  logSimEvent(`${simState.minute}' Mentality set to ${e.target.options[e.target.selectedIndex].text}.`);
+});
+
+function refreshSubDropdowns() {
+  const outSel = document.getElementById("sub-out-select");
+  const inSel = document.getElementById("sub-in-select");
+  outSel.innerHTML = "";
+  inSel.innerHTML = "";
+
+  simState.activePlayers.forEach(p => {
+    outSel.innerHTML += `<option value="${p.num}">OUT: #${p.num} ${p.name} (${p.pos})</option>`;
+  });
+  simState.benchPlayers.forEach(p => {
+    inSel.innerHTML += `<option value="${p.num}">IN: #${p.num} ${p.name} (${p.pos})</option>`;
+  });
+}
+
+document.getElementById("make-sub-btn").addEventListener("click", () => {
+  if (simState.subsLeft <= 0 || simState.benchPlayers.length === 0) return;
+  const outNum = parseInt(document.getElementById("sub-out-select").value);
+  const inNum = parseInt(document.getElementById("sub-in-select").value);
+  executeSub(outNum, inNum);
+});
+
+function executeSub(outNum, inNum) {
+  const outIdx = simState.activePlayers.findIndex(p => p.num === outNum);
+  const inPlayer = simState.benchPlayers.find(p => p.num === inNum);
+  if (outIdx === -1 || !inPlayer) return;
+
+  const outPlayer = simState.activePlayers[outIdx];
+  simState.activePlayers[outIdx] = inPlayer;
+  simState.benchPlayers = simState.benchPlayers.filter(p => p.num !== inNum);
+  simState.subsLeft--;
+
+  document.getElementById("subs-left").textContent = simState.subsLeft;
+  logSimEvent(`${simState.minute}' SUB: ${inPlayer.name} comes on for ${outPlayer.name}.`);
+  refreshSubDropdowns();
+  renderSimPitchDots();
+}
+
+document.getElementById("sim-finish-btn").addEventListener("click", () => {
+  const fix = simState.fixture;
+  fix.played = true;
+  fix.homeGoals = simState.homeGoals;
+  fix.awayGoals = simState.awayGoals;
+
+  recordTableResult(fix.home, fix.away, fix.homeGoals, fix.awayGoals);
+
+  const otherTeams = careerState.allTeams.filter(t => t !== fix.home && t !== fix.away);
+  for (let i = 0; i < otherTeams.length; i += 2) {
+    if (otherTeams[i + 1]) {
+      const g1 = Math.floor(Math.random() * 4);
+      const g2 = Math.floor(Math.random() * 4);
+      recordTableResult(otherTeams[i], otherTeams[i + 1], g1, g2);
+    }
+  }
+
+  careerState.squad.forEach(p => {
+    if (p.injuredWeeks > 0) p.injuredWeeks--;
+  });
+
+  if (Math.random() < 0.35) {
+    const victim = simState.activePlayers[Math.floor(Math.random() * simState.activePlayers.length)];
+    const squadPlayer = careerState.squad.find(p => p.num === victim.num);
+    if (squadPlayer) {
+      squadPlayer.injuredWeeks = Math.floor(Math.random() * 3) + 1;
+      careerState.startingXI = careerState.startingXI.filter(n => n !== squadPlayer.num);
+    }
+  }
+
+  careerState.week++;
+  saveCareer();
+  document.getElementById("match-sim-modal").classList.add("hidden");
+  renderCareerHub();
+});
+
+function recordTableResult(home, away, hg, ag) {
+  const hRow = careerState.table.find(r => r.name === home);
+  const aRow = careerState.table.find(r => r.name === away);
+  if (!hRow || !aRow) return;
+
+  hRow.p++; aRow.p++;
+  hRow.gf += hg; hRow.ga += ag;
+  aRow.gf += ag; aRow.ga += hg;
+
+  if (hg > ag) { hRow.w++; hRow.pts += 3; aRow.l++; }
+  else if (ag > hg) { aRow.w++; aRow.pts += 3; hRow.l++; }
+  else { hRow.d++; hRow.pts += 1; aRow.d++; aRow.pts += 1; }
+}
