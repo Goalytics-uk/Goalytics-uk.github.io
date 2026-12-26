@@ -985,20 +985,18 @@ function renderTttGrid() {
   const grid = document.getElementById("ttt-grid");
   grid.innerHTML = `<div class="ttt-corner">CLUB / POS</div>`;
 
-  // Top 3 Club Headers
   tttState.cols.forEach(club => {
     const color = clubsData[club].color;
-    grid.innerHTML += `
+    grid.insertAdjacentHTML("beforeend", `
       <div class="ttt-col-header">
         <span class="ttt-club-dot" style="background-color: ${color};"></span>
         <span>${club}</span>
       </div>
-    `;
+    `);
   });
 
-  // 3 Rows (Position Header + 3 Playable Cells)
   tttState.rows.forEach((pos, rIdx) => {
-    grid.innerHTML += `<div class="ttt-row-header"><span class="pos-badge">${pos}</span></div>`;
+    grid.insertAdjacentHTML("beforeend", `<div class="ttt-row-header"><span class="pos-badge">${pos}</span></div>`);
 
     tttState.cols.forEach((club, cIdx) => {
       const cellIdx = rIdx * 3 + cIdx;
@@ -1123,9 +1121,15 @@ function checkTttGuess() {
 }
 
 function checkTttWinner(p) {
-  const wins = [, [3, 4, 5], [6, 7, 8],
-, [1, 4, 7], [2, 5, 8],
-, [2, 4, 6]
+  const wins = [
+    Array.of(0, 1, 2),
+    Array.of(3, 4, 5),
+    Array.of(6, 7, 8),
+    Array.of(0, 3, 6),
+    Array.of(1, 4, 7),
+    Array.of(2, 5, 8),
+    Array.of(0, 4, 8),
+    Array.of(2, 4, 6)
   ];
   return wins.some(line => line.every(idx => tttState.board[idx] && tttState.board[idx].player === p));
 }
