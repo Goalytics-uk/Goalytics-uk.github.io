@@ -920,3 +920,212 @@ function recordTableResult(home, away, hg, ag) {
   else if (ag > hg) { aRow.w++; aRow.pts += 3; hRow.l++; }
   else { hRow.d++; hRow.pts += 1; aRow.d++; aRow.pts += 1; }
 }
+
+// --- VIEW 4: PL TIC-TAC-TOE (2-PLAYER PASS & PLAY) ---
+let tttState = null;
+
+document.getElementById("launch-ttt").addEventListener("click", () => {
+  switchView("ttt-view");
+  if (!tttState) initTicTacToe();
+});
+
+document.querySelector('.nav-btn[data-view="ttt-view"]').addEventListener("click", () => {
+  if (!tttState) initTicTacToe();
+});
+
+document.getElementById("ttt-new-btn").addEventListener("click", initTicTacToe);
+
+function initTicTacToe() {
+  const allClubs = Object.keys(clubsData);
+  if (allClubs.length < 3) return;
+
+  // Pick 3 random clubs and 3 random positions
+  const shuffledClubs = [...allClubs].sort(() => Math.random() - 0.5).slice(0, 3);
+  const allPositions = ["GK", "DEF", "MID", "FWD"];
+  const chosenPositions = [...allPositions].sort(() => Math.random() - 0.5).slice(0, 3);
+
+  // Populate autocomplete list with all PL player names
+  const datalist = document.getElementById("ttt-player-datalist");
+  datalist.innerHTML = "";
+  const uniqueNames = new Set();
+  allClubs.forEach(c => clubsData[c].players.forEach(p => uniqueNames.add(p.name)));
+  [...uniqueNames].sort().forEach(name => {
+    const opt = document.createElement("option");
+    opt.value = name;
+    datalist.appendChild(opt);
+  });
+
+  tttState = {
+    cols: shuffledClubs,
+    rows: chosenPositions,
+    board: Array(9).fill(null),
+    turn: 1, // 1 = Player 1 (X), 2 = Player 2 (O)
+    selectedIdx: null,
+    gameOver: false,
+    usedPlayers: []
+  };
+
+  document.getElementById("ttt-guess-box").classList.add("hidden");
+  updateTttStatus();
+  renderTttGrid();
+}
+
+function updateTttStatus(customMsg) {
+  const bar = document.getElementById("ttt-turn-indicator");
+  if (customMsg) {
+    bar.innerHTML = customMsg;
+    return;
+  }
+  const color = tttState.turn === 1 ? "#10b981" : "#f59e0b";
+  const symbol = tttState.turn === 1 ? "X" : "O";
+  bar.innerHTML = `<span style="color: ${color};">Player ${tttState.turn}'s Turn (${symbol})</span>`;
+}
+
+function renderTttGrid() {
+  const grid = document.getElementById("ttt-grid");
+  grid.innerHTML = `<div class="ttt-corner">CLUB / POS</div>`;
+
+  // Top 3 Club Headers
+  tttState.cols.forEach(club => {
+    const color = clubsData[club].color;
+    grid.innerHTML += `
+      <div class="ttt-col-header">
+        <span class="ttt-club-dot" style="background-color: ${color};"></span>
+        <span>${club}</span>
+      </div>
+    `;
+  });
+
+  // 3 Rows (Position Header + 3 Playable Cells)
+  tttState.rows.forEach((pos, rIdx) => {
+    grid.innerHTML += `<div class="ttt-row-header"><span class="pos-badge">${pos}</span></div>`;
+
+    tttState.cols.forEach((club, cIdx) => {
+      const cellIdx = rIdx * 3 + cIdx;
+      const cellData = tttState.board[cellIdx];
+      const cell = document.createElement("div");
+
+      let classes = "ttt-cell";
+      if (tttState.selectedIdx === cellIdx) classes += " selected";
+      if (cellData) classes += cellData.player === 1 ? " claimed claimed-p1" : " claimed claimed-p2";
+      cell.className = classes;
+
+      if (cellData) {
+        cell.innerHTML = `
+          <span class="ttt-mark">${cellData.player === 1 ? "X" : "O"}</span>
+          <span class="ttt-claimed-name">${cellData.name}</span>
+        `;
+      } else {
+        cell.innerHTML = `<span style="color: var(--text-muted); font-size: 0.75rem;">+</span>`;
+        cell.addEventListener("click", () => selectTttCell(cellIdx));
+      }
+
+      grid.appendChild(cell);
+    });
+  });
+}
+
+function selectTttCell(idx) {
+  if (tttState.gameOver || tttState.board[idx]) return;
+  tttState.selectedIdx = idx;
+
+  const rIdx = Math.floor(idx / 3);
+  const cIdx = idx % 3;
+  const club = tttState.cols[cIdx];
+  const pos = tttState.rows[rIdx];
+
+  document.getElementById("ttt-cell-prompt").textContent = `${club} — ${pos}`;
+  document.getElementById("ttt-player-input").value = "";
+  document.getElementById("ttt-feedback").textContent = "";
+  document.getElementById("ttt-guess-box").classList.remove("hidden");
+  renderTttGrid();
+  document.getElementById("ttt-player-input").focus();
+}
+
+document.getElementById("ttt-cancel-guess").addEventListener("click", () => {
+  tttState.selectedIdx = null;
+  document.getElementById("ttt-guess-box").classList.add("hidden");
+  renderTttGrid();
+});
+
+document.getElementById("ttt-skip-btn").addEventListener("click", () => {
+  if (tttState.gameOver) return;
+  tttState.turn = tttState.turn === 1 ? 2 : 1;
+  tttState.selectedIdx = null;
+  document.getElementById("ttt-guess-box").classList.add("hidden");
+  updateTttStatus();
+  renderTttGrid();
+});
+
+document.getElementById("ttt-submit-guess").addEventListener("click", checkTttGuess);
+document.getElementById("ttt-player-input").addEventListener("keydown", e => {
+  if (e.key === "Enter") checkTttGuess();
+});
+
+function checkTttGuess() {
+  if (tttState.selectedIdx === null || tttState.gameOver) return;
+  const rawGuess = document.getElementById("ttt-player-input").value.trim().toLowerCase();
+  if (!rawGuess) return;
+
+  const rIdx = Math.floor(tttState.selectedIdx / 3);
+  const cIdx = tttState.selectedIdx % 3;
+  const club = tttState.cols[cIdx];
+  const pos = tttState.rows[rIdx];
+
+  // Normalize accents (e.g. "Odegaard" matches "Ødegaard")
+  const normalize = str => str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const cleanGuess = normalize(rawGuess);
+
+  const match = clubsData[club].players.find(
+    p => p.pos === pos && normalize(p.name).includes(cleanGuess) && cleanGuess.length >= 3
+  );
+
+  const feedback = document.getElementById("ttt-feedback");
+
+  if (!match) {
+    feedback.style.color = "#f87171";
+    feedback.textContent = `Wrong! Turn passes to Player ${tttState.turn === 1 ? 2 : 1}.`;
+    tttState.turn = tttState.turn === 1 ? 2 : 1;
+    tttState.selectedIdx = null;
+    setTimeout(() => {
+      document.getElementById("ttt-guess-box").classList.add("hidden");
+      updateTttStatus();
+      renderTttGrid();
+    }, 1100);
+    return;
+  }
+
+  if (tttState.usedPlayers.includes(match.name)) {
+    feedback.style.color = "#f59e0b";
+    feedback.textContent = `${match.name} has already been used on this board!`;
+    return;
+  }
+
+  // Valid claim!
+  tttState.board[tttState.selectedIdx] = { player: tttState.turn, name: match.name };
+  tttState.usedPlayers.push(match.name);
+  tttState.selectedIdx = null;
+  document.getElementById("ttt-guess-box").classList.add("hidden");
+
+  if (checkTttWinner(tttState.turn)) {
+    tttState.gameOver = true;
+    const color = tttState.turn === 1 ? "#10b981" : "#f59e0b";
+    updateTttStatus(`<span style="color: ${color};">🏆 Player ${tttState.turn} Wins!</span>`);
+  } else if (tttState.board.every(cell => cell !== null)) {
+    tttState.gameOver = true;
+    updateTttStatus("🤝 Full-Time Draw!");
+  } else {
+    tttState.turn = tttState.turn === 1 ? 2 : 1;
+    updateTttStatus();
+  }
+
+  renderTttGrid();
+}
+
+function checkTttWinner(p) {
+  const wins = [, [3, 4, 5], [6, 7, 8],
+, [1, 4, 7], [2, 5, 8],
+, [2, 4, 6]
+  ];
+  return wins.some(line => line.every(idx => tttState.board[idx] && tttState.board[idx].player === p));
+}
