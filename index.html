@@ -193,7 +193,97 @@
     </div>
 
     <!-- Placeholder for Stage 3 Interactive Match Sim -->
-    <div id="match-sim-modal" class="match-modal hidden"></div>
+    <!-- STAGE 3: INTERACTIVE MATCH SIM -->
+    <div id="match-sim-modal" class="match-modal hidden">
+      <div class="sim-container">
+        <!-- Broadcast Scoreboard -->
+        <div class="scoreboard">
+          <div class="sb-team home">
+            <span id="sb-home-swatch" class="sb-swatch"></span>
+            <span id="sb-home-name">Home</span>
+          </div>
+          <div class="sb-center">
+            <div class="sb-score"><span id="sb-home-goals">0</span> - <span id="sb-away-goals">0</span></div>
+            <div class="sb-clock" id="sb-clock">0'</div>
+          </div>
+          <div class="sb-team away">
+            <span id="sb-away-name">Away</span>
+            <span id="sb-away-swatch" class="sb-swatch"></span>
+          </div>
+        </div>
+
+        <!-- Speed & Commentary Strip -->
+        <div class="sim-ticker-bar">
+          <div id="sim-commentary" class="sim-commentary">Kick-off! Both sides settle into shape.</div>
+          <div class="sim-speed-btns">
+            <button type="button" id="sim-pause-btn">Pause</button>
+            <button type="button" id="sim-1x-btn" class="active">1x</button>
+            <button type="button" id="sim-2x-btn">2x</button>
+          </div>
+        </div>
+
+        <!-- Pitch + Live Touchline Controls -->
+        <div class="sim-main">
+          <div class="sim-pitch-wrap">
+            <div id="sim-pitch" class="pitch sim-pitch">
+              <div class="halfway-line"></div>
+              <div class="center-circle"></div>
+              <div class="center-spot"></div>
+              <div class="penalty-box top"></div>
+              <div class="penalty-box bottom"></div>
+              <div id="sim-ball" class="sim-ball"></div>
+            </div>
+          </div>
+
+          <div class="sim-controls-panel">
+            <div class="sim-box">
+              <label>Live Formation</label>
+              <select id="sim-formation">
+                <option value="4-2-3-1">4-2-3-1</option>
+                <option value="4-3-3">4-3-3</option>
+                <option value="4-4-2">4-4-2</option>
+                <option value="3-5-2">3-5-2</option>
+              </select>
+
+              <label>Playstyle Mentality</label>
+              <select id="sim-playstyle">
+                <option value="balanced">Balanced</option>
+                <option value="high-press">High Press (All-Out Attack)</option>
+                <option value="counter">Counter-Attack</option>
+                <option value="park-bus">Park the Bus (Defensive)</option>
+              </select>
+            </div>
+
+            <div class="sim-box">
+              <label>Quick Substitution (<span id="subs-left">5</span> left)</label>
+              <select id="sub-out-select"></select>
+              <select id="sub-in-select"></select>
+              <button type="button" id="make-sub-btn" class="primary-btn" style="padding: 8px;">Confirm Sub</button>
+            </div>
+
+            <div class="sim-box">
+              <label>Match Events</label>
+              <ul id="sim-events-log" class="sim-events-log"></ul>
+            </div>
+
+            <button type="button" id="sim-finish-btn" class="primary-btn hidden">Continue to Hub &rarr;</button>
+          </div>
+        </div>
+
+        <!-- Tactical Decision Pop-Up -->
+        <div id="decision-overlay" class="decision-overlay hidden">
+          <div class="decision-card">
+            <span class="card-tag">TOUCHLINE DECISION &bull; <span id="decision-min">65'</span></span>
+            <h3 id="decision-title">Tactical Dilemma</h3>
+            <p id="decision-text">Scenario details appear here.</p>
+            <div class="decision-actions">
+              <button type="button" id="decision-yes-btn" class="primary-btn">Yes, Do It</button>
+              <button type="button" id="decision-no-btn">No, Stick With Plan</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
 
   <script src="app.js"></script>
