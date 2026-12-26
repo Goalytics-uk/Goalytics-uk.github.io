@@ -201,11 +201,32 @@ document.getElementById("start-real-career").addEventListener("click", () => {
   initCareer(teamName, clubsData[teamName].color, "Premier League", squad, false);
 });
 
+// Build editable player inputs for Custom Club
+const customSquadContainer = document.getElementById("custom-squad-inputs");
+if (customSquadContainer) {
+  CUSTOM_DEFAULT_SQUAD.forEach((p, idx) => {
+    const row = document.createElement("div");
+    row.className = "custom-player-row";
+    row.innerHTML = `
+      <span style="color: var(--text-muted); font-weight: 700;">#${p.num}</span>
+      <span class="pos-badge" style="text-align: center;">${p.pos}</span>
+      <input type="text" data-idx="${idx}" value="${p.name}" maxlength="18" aria-label="Player ${p.num} name" />
+    `;
+    customSquadContainer.appendChild(row);
+  });
+}
+
 document.getElementById("start-custom-career").addEventListener("click", () => {
   const customName = document.getElementById("custom-team-name").value.trim() || "Goalytics FC";
   const customColor = document.getElementById("custom-team-color").value;
   const league = document.getElementById("custom-league-select").value;
-  const squad = JSON.parse(JSON.stringify(CUSTOM_DEFAULT_SQUAD));
+
+  const squad = CUSTOM_DEFAULT_SQUAD.map((p, idx) => {
+    const input = customSquadContainer.querySelector(`input[data-idx="${idx}"]`);
+    const customPlayerName = input && input.value.trim() ? input.value.trim() : p.name;
+    return { ...p, name: customPlayerName, injuredWeeks: 0 };
+  });
+
   initCareer(customName, customColor, league, squad, true);
 });
 
