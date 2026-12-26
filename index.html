@@ -7,7 +7,6 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- TOP NAVIGATION -->
   <header class="topbar">
     <div class="brand" id="home-link" style="cursor: pointer;">
       <span class="logo-dot"></span>
@@ -83,8 +82,9 @@
     </main>
   </section>
 
-  <!-- VIEW 3: CAREER MODE SETUP & HUB -->
+  <!-- VIEW 3: CAREER MODE -->
   <section id="career-view" class="view">
+    <!-- Setup Screen -->
     <div id="career-setup" class="career-setup">
       <h2>Create Your Manager Career</h2>
       <p class="helper-text">Choose how you want to enter the 2026/27 season.</p>
@@ -94,7 +94,6 @@
         <button type="button" id="opt-custom-btn" class="toggle-btn">Create Custom Club</button>
       </div>
 
-      <!-- Existing Club Form -->
       <div id="real-club-form" class="setup-box">
         <label>Select Club</label>
         <select id="career-club-select"></select>
@@ -102,7 +101,6 @@
         <button type="button" id="start-real-career" class="primary-btn">Take Charge &rarr;</button>
       </div>
 
-      <!-- Custom Club Form -->
       <div id="custom-club-form" class="setup-box hidden">
         <label>Club Name</label>
         <input type="text" id="custom-team-name" placeholder="e.g. Cambridge Athletic" maxlength="24" />
@@ -119,8 +117,83 @@
       </div>
     </div>
 
-    <!-- Placeholder for Stage 2 Manager Hub -->
-    <div id="career-hub" class="career-hub hidden"></div>
+    <!-- Manager Hub -->
+    <div id="career-hub" class="career-hub hidden">
+      <div class="hub-header">
+        <div class="hub-club-info">
+          <span id="hub-color-badge" class="club-swatch"></span>
+          <div>
+            <h2 id="hub-club-name">Club Name</h2>
+            <span id="hub-season-meta" class="helper-text">Premier League &bull; Matchweek 1 of 38</span>
+          </div>
+        </div>
+
+        <div class="hub-tabs">
+          <button class="hub-tab active" data-tab="tab-central">Central</button>
+          <button class="hub-tab" data-tab="tab-squad">Squad &amp; Lineup</button>
+          <button class="hub-tab" data-tab="tab-table">League Table</button>
+          <button id="reset-career-btn" class="danger-btn">New Career</button>
+        </div>
+      </div>
+
+      <!-- TAB 1: CENTRAL (NEXT MATCH + MANAGER TASKS) -->
+      <div id="tab-central" class="hub-content active-tab">
+        <div class="central-grid">
+          <div class="hub-card next-match-card">
+            <span class="card-tag">NEXT FIXTURE</span>
+            <div id="next-match-display" class="matchup-box"></div>
+            <button id="play-match-btn" class="primary-btn">Play Match (Interactive Sim) &rarr;</button>
+          </div>
+
+          <div class="hub-card">
+            <span class="card-tag">MANAGER TASKS &amp; INBOX</span>
+            <ul id="manager-tasks-list" class="task-list"></ul>
+          </div>
+        </div>
+
+        <div class="hub-card" style="margin-top: 20px;">
+          <span class="card-tag">RECENT RESULTS &amp; UPCOMING</span>
+          <div id="fixtures-strip" class="fixtures-strip"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: SQUAD & INJURIES -->
+      <div id="tab-squad" class="hub-content">
+        <div class="hub-card">
+          <div class="squad-top-row">
+            <div>
+              <h3>Matchday Squad (<span id="xi-count">11</span>/11 Selected)</h3>
+              <p class="helper-text">Click players to toggle Starting XI. Injured players cannot start.</p>
+            </div>
+          </div>
+          <div id="career-squad-grid" class="career-squad-grid"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: LEAGUE TABLE -->
+      <div id="tab-table" class="hub-content">
+        <div class="hub-card table-wrapper">
+          <table class="league-table">
+            <thead>
+              <tr>
+                <th>Pos</th>
+                <th>Club</th>
+                <th>P</th>
+                <th>W</th>
+                <th>D</th>
+                <th>L</th>
+                <th>GD</th>
+                <th>Pts</th>
+              </tr>
+            </thead>
+            <tbody id="league-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Placeholder for Stage 3 Interactive Match Sim -->
+    <div id="match-sim-modal" class="match-modal hidden"></div>
   </section>
 
   <script src="app.js"></script>
