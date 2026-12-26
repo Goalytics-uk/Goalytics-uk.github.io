@@ -892,3 +892,47 @@ button:hover {
 .sim-pitch {
   max-width: 340px;
 }
+
+/* CUSTOM CLUB SQUAD EDITOR */
+.custom-squad-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.custom-squad-inputs {
+  max-height: 210px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-right: 4px;
+}
+
+.custom-player-row {
+  display: grid;
+  grid-template-columns: 42px 46px 1fr;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--bg-main);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: 0.82rem;
+}
+
+.custom-player-row input {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid var(--border) !important;
+  border-radius: 0 !important;
+  padding: 3px 4px !important;
+  font-size: 0.85rem !important;
+  color: var(--text-main);
+}
+
+.custom-player-row input:focus {
+  outline: none;
+  border-bottom-color: var(--accent) !important;
+}
