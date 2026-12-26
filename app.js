@@ -1,10 +1,10 @@
 const FORMATIONS = {
   "4-2-3-1": [
-    { x: 50, y: 90 }, // GK
-    { x: 16, y: 74 }, { x: 38, y: 76 }, { x: 62, y: 76 }, { x: 84, y: 74 }, // DEF
-    { x: 36, y: 58 }, { x: 64, y: 58 }, // CDM
-    { x: 18, y: 38 }, { x: 50, y: 40 }, { x: 82, y: 38 }, // CAM/Wingers
-    { x: 50, y: 18 }  // ST
+    { x: 50, y: 90 },
+    { x: 16, y: 74 }, { x: 38, y: 76 }, { x: 62, y: 76 }, { x: 84, y: 74 },
+    { x: 36, y: 58 }, { x: 64, y: 58 },
+    { x: 18, y: 38 }, { x: 50, y: 40 }, { x: 82, y: 38 },
+    { x: 50, y: 18 }
   ],
   "4-3-3": [
     { x: 50, y: 90 },
@@ -30,26 +30,52 @@ let clubsData = {};
 let currentClub = "";
 let lineup = [];
 
+// Navigation & View Switching
+const navBtns = document.querySelectorAll(".nav-btn");
+const views = document.querySelectorAll(".view");
+
+function switchView(viewId) {
+  views.forEach(v => v.classList.remove("active-view"));
+  navBtns.forEach(b => b.classList.remove("active"));
+  document.getElementById(viewId).classList.add("active-view");
+  const activeBtn = document.querySelector(`.nav-btn[data-view="${viewId}"]`);
+  if (activeBtn) activeBtn.classList.add("active");
+}
+
+navBtns.forEach(btn => {
+  btn.addEventListener("click", () => switchView(btn.dataset.view));
+});
+
+document.getElementById("home-link").addEventListener("click", () => switchView("home-view"));
+document.getElementById("launch-board").addEventListener("click", () => switchView("board-view"));
+document.getElementById("launch-career").addEventListener("click", () => switchView("career-view"));
+
+// Tactical Board Elements
 const clubSelect = document.getElementById("club-select");
+const careerClubSelect = document.getElementById("career-club-select");
 const formationSelect = document.getElementById("formation-select");
 const resetBtn = document.getElementById("reset-btn");
 const squadList = document.getElementById("squad-list");
 const pitch = document.getElementById("pitch");
 
-// Load squads.json
+// Load squads.json for both Tactical Board and Career Setup
 fetch("squads.json")
   .then(res => res.json())
   .then(data => {
     clubsData = data;
     Object.keys(clubsData).forEach(club => {
-      const option = document.createElement("option");
-      option.value = club;
-      option.textContent = club;
-      clubSelect.appendChild(option);
+      const opt1 = document.createElement("option");
+      opt1.value = club;
+      opt1.textContent = club;
+      clubSelect.appendChild(opt1);
+
+      const opt2 = document.createElement("option");
+      opt2.value = club;
+      opt2.textContent = club;
+      careerClubSelect.appendChild(opt2);
     });
   });
 
-// When user picks a club
 clubSelect.addEventListener("change", () => {
   currentClub = clubSelect.value;
   if (!currentClub) return;
@@ -154,3 +180,23 @@ function makeDraggable(el, player) {
     dragging = false;
   });
 }
+
+// Career Setup Toggle Logic
+const optRealBtn = document.getElementById("opt-real-btn");
+const optCustomBtn = document.getElementById("opt-custom-btn");
+const realClubForm = document.getElementById("real-club-form");
+const customClubForm = document.getElementById("custom-club-form");
+
+optRealBtn.addEventListener("click", () => {
+  optRealBtn.classList.add("active");
+  optCustomBtn.classList.remove("active");
+  realClubForm.classList.remove("hidden");
+  customClubForm.classList.add("hidden");
+});
+
+optCustomBtn.addEventListener("click", () => {
+  optCustomBtn.classList.add("active");
+  optRealBtn.classList.remove("active");
+  customClubForm.classList.remove("hidden");
+  realClubForm.classList.add("hidden");
+});
